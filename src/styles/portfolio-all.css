@@ -48,3 +48,57 @@
 .portfolio--showcase .project-card__logo[data-project-logo="happy-dancers"] {
   width: 100%;
 }
+
+/* Use the site's asymmetric frame, without glow or a changing card silhouette. */
+body.portfolio-route .portfolio--showcase .project-card .project-card__logo-wrap,
+body.portfolio-route .portfolio--showcase .project-card:is(:hover, :focus-visible) .project-card__logo-wrap {
+  border: 2px solid var(--portfolio-showcase-orange);
+  border-radius: 1.375rem 0 1.375rem 0;
+  background: #000;
+  box-shadow: none;
+  transform: none;
+}
+body.portfolio-route .portfolio--showcase .project-card:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 6px;
+}
+
+@media (max-width: 64rem) {
+  /* The image carries the shape; titles and services sit directly on the page. */
+  body.portfolio-route .portfolio--showcase .hall-grid > .hall-tile,
+  body.portfolio-route .portfolio--showcase .hall-grid .hall-tile__link {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+  body.portfolio-route .portfolio--showcase .hall-grid .hall-tile__media {
+    border-radius: 1.375rem 0 1.375rem 0;
+  }
+  body.portfolio-route .portfolio--showcase .hall-grid { row-gap: 2.5rem; }
+  body.portfolio-route .portfolio--showcase .hall-grid .hall-tile__caption {
+    min-height: 0;
+    padding: .875rem 0 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  body.portfolio-route .portfolio--showcase .hall-grid .hall-tile__services {
+    padding: 0;
+    margin-top: .35rem;
+    gap: .25rem .75rem;
+    font-size: .8125rem;
+    font-weight: 400;
+    color: #b7b5ae;
+  }
+  body.portfolio-route .portfolio--showcase .hall-grid .hall-tile__services > span {
+    min-height: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+  }
+  body.portfolio-route .portfolio--showcase .project-card__label {
+    margin-top: 0;
+    padding-top: .875rem;
+  }
+}
