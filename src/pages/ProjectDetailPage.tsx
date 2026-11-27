@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ButtonTextStagger } from "../components/ButtonTextStagger";
@@ -12,6 +12,7 @@ import { getProjectCaseStudy } from "../data/projectCaseStudies";
 import { backendProjectTranslations } from "../data/backendProjectTranslations";
 import { projectStories, type ProjectStoryImage, type ProjectSpread } from "../data/projectStories";
 import { CaseMotion } from "../components/CaseMotion";
+import { CaseImageSequence } from "../components/CaseImageSequence";
 import "../styles/project-case.css";
 
 const projectSlugAliases: Record<string, string> = {
@@ -190,16 +191,26 @@ export function ProjectDetailPage() {
           <h2 id="case-story-title">{t("case.story")}</h2>
         </div>
         <div className="case-story__body">
-          {storyParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+          {(story ? storyParagraphs.slice(0, 1) : storyParagraphs).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
 
         </div>
       </section></div>}
 
       {story && <section className="section-container case-gallery" id="case-work" aria-label={t("case.gallery")}>
-        {story.spreads.map((spread, spreadIndex) => <div key={spreadIndex} className={`case-spread case-spread--${spread.layout}`}
-          style={{ "--case-columns": spread.images.map(index => `${storyImages[index].width / storyImages[index].height}fr`).join(" ") } as CSSProperties}>
-          {spread.images.map(index => renderStoryArtwork(storyImages[index], index, spread.layout))}
-        </div>)}
+        {story.spreads.map((spread, spreadIndex) => <Fragment key={spreadIndex}>
+          {spread.images.length > 1 ? <CaseImageSequence
+            count={spread.images.length} layout={spread.layout}
+            label={`${t("case.gallery")} — ${projectTitle} (${spreadIndex + 1}/${story.spreads.length})`}
+            columns={spread.images.map(index => `${storyImages[index].width / storyImages[index].height}fr`).join(" ")}>
+            {spread.images.map(index => renderStoryArtwork(storyImages[index], index, spread.layout))}
+          </CaseImageSequence> : <div className={`case-spread case-spread--${spread.layout}`}
+            style={{ "--case-columns": spread.images.map(index => `${storyImages[index].width / storyImages[index].height}fr`).join(" ") } as CSSProperties}>
+            {spread.images.map(index => renderStoryArtwork(storyImages[index], index, spread.layout))}
+          </div>}
+          {spreadIndex === 0 && storyParagraphs.length > 1 && <div className="case-story-continuation">
+            {storyParagraphs.slice(1).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+          </div>}
+        </Fragment>)}
         {story.video && <CaseMotion projectKey={facts?.heroImage} src={story.video} poster={story.poster} title={`${projectTitle} — ${t("case.identity")}`} />}
       </section>}
 

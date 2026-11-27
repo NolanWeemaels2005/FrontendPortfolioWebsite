@@ -1,5 +1,5 @@
 /* Detail-page-only editorial system. Never target the shared site shell. */
-.project-case { --case-gap: clamp(.75rem, 1.2vw, 1.25rem); --case-corner: .65rem; --case-space: clamp(2.5rem, 6vw, 6rem); }
+.project-case { --case-gap: clamp(.75rem, 1.2vw, 1.25rem); --case-corner: 0rem; --case-space: clamp(2.5rem, 6vw, 6rem); }
 .project-case .case-header { gap: clamp(1.5rem, 3vw, 3rem); }
 .project-case .project-detail__title { max-width: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem var(--case-gap); padding-bottom: clamp(2rem, 4vw, 4rem); }
 .project-case .project-detail__title .eyebrow { grid-column: 1 / -1; margin: 0; color: var(--orange); }
@@ -27,9 +27,14 @@
 .project-case .case-story__body > p { margin: 0 0 1.25rem; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.8; white-space: pre-line; }
 .project-case .case-story__body > p:first-child { font-size: clamp(1.15rem, 1.65vw, 1.5rem); line-height: 1.6; }
 .project-case .case-story__body > p:last-child { margin-bottom: 0; }
-.project-case .case-gallery { display: grid; gap: var(--case-gap); padding-top: var(--case-gap); scroll-margin-top: 7rem; }
+.project-case .case-gallery { display: grid; gap: clamp(1.5rem, 4vw, 4rem); padding-top: var(--case-gap); scroll-margin-top: 7rem; }
 .project-case .case-spread { display: grid; grid-template-columns: var(--case-columns, 1fr); gap: var(--case-gap); align-items: start; }
 .project-case .case-spread > figure { min-width: 0; }
+.project-case .case-spread--sequence:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+.project-case .case-sequence,
+.project-case .case-sequence__panel { display: contents; }
+.project-case .case-sequence__controls,
+.project-case .case-sequence__progress { display: none; }
 .project-case .case-motion { margin: 0; }
 .project-case .case-motion video { display: block; width: 100%; height: auto; max-height: 80svh; aspect-ratio: 16 / 9; object-fit: contain; border-radius: var(--case-corner) 0; }
 .project-case .case-related { margin-top: clamp(3rem, 6vw, 6rem); border-top: 2px solid var(--orange); padding-top: 2rem; }
@@ -76,4 +81,123 @@
 /* Match the Hall of Fame treatment, also for opaque black video frames. */
 .project-case .case-motion:is([data-project="brussel-noord-basket"], [data-project="fc-eisbar"], [data-project="videjo"]) video {
   mix-blend-mode: screen;
+}
+
+/* A case reads as a sequence of spreads, with the writing between the work. */
+html body .project-case .project-detail__gallery-button { border-radius: 0; }
+.project-case .project-detail__title .eyebrow {
+  font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+}
+.project-case .project-detail__title p.case-intro {
+  margin: 0; font-size: clamp(1.0625rem, 1.6vw, 1.5rem); line-height: 1.5;
+  color: #d0cec8; max-width: 52ch;
+}
+.project-case .case-story h2 { color: #aaa79f; font-family: var(--font-main); font-size: .8125rem; font-weight: 500; letter-spacing: .06em; max-width: none; line-height: 1.5; }
+.project-case .case-opening__info { border-bottom-color: #363632; }
+.project-case .case-meta span { color: #aaa79f; }
+.project-case .case-story-continuation {
+  width: min(100%, 44rem); margin: clamp(1rem, 3vw, 3rem) auto;
+  font-size: clamp(1rem, 1.3vw, 1.1875rem); line-height: 1.75;
+  color: #d0cec8; white-space: pre-line;
+}
+.project-case .case-story-continuation p { margin: 0 0 1.5rem; }
+.project-case .case-story-continuation p:last-child { margin-bottom: 0; }
+.project-case .case-spread--inset { width: 74%; margin: 2rem auto; }
+.project-case .case-spread--asymmetric { align-items: center; }
+.project-case .case-related { border-top: 1px solid #363632; }
+.project-case .case-related__label { font-weight: 500; text-transform: none; }
+@media (min-width: 64.0625rem) {
+  .project-case .project-detail__title h1 { grid-column: 1 / 9; }
+  .project-case .project-detail__title p.case-intro { grid-column: 9 / -1; align-self: end; }
+}
+@media (max-width: 64rem) {
+  body .project-case { padding-top: 7rem; }
+  body .project-case .case-header { gap: 1.25rem; }
+  body .project-case .back-link { min-height: 44px; font-size: .8125rem; font-weight: 500; text-transform: none; color: #d0cec8; }
+  body .project-case .project-detail__title { gap: .75rem; padding-bottom: 1.75rem; }
+  body .project-case .project-detail__title h1 { font-size: clamp(2.75rem, 8.5vw, 5.5rem); line-height: 1; text-align: left; }
+  body .project-case .project-detail__title p.case-intro { margin-top: .5rem; }
+  html body .project-case .case-feature__opening { width: 100%; }
+  body .project-case .case-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem; }
+  body .project-case .case-meta > div:first-child { grid-column: auto; }
+  body .project-case .case-meta span { font-size: .6875rem; font-weight: 500; }
+  body .project-case .case-meta strong { font-size: .9375rem; }
+  body .project-case .case-opening__info { gap: 1rem; padding-block: 1.5rem; }
+  body .project-case .case-jump { border-top: 1px solid #363632; padding-top: .5rem; justify-content: space-between; }
+  body .project-case .case-jump a { font-size: .8125rem; font-weight: 500; }
+  body .project-case .case-story { gap: 1.25rem; padding-block: 2.5rem; }
+  body .project-case .case-story__body > p:first-child { font-size: 1.25rem; line-height: 1.5; }
+  body .project-case .case-related__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+  body .project-case .case-related__label { font-size: .9375rem; align-items: start; }
+  body .project-case .case-related__label svg { width: 18px; }
+}
+@media (max-width: 48rem) {
+  html body .project-case :is(.case-gallery, .case-feature__opening) {
+    width: calc(100% - 32px);
+  }
+  .project-case .case-gallery { gap: 32px; }
+  .project-case .case-spread { min-width: 0; align-items: start; }
+  .project-case .case-spread--inset { width: 100%; margin: 0; }
+  /* Native horizontal scrolling keeps vertical page scrolling available. */
+  .project-case .case-spread--sequence {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 88%;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .project-case .case-spread--sequence::-webkit-scrollbar { display: none; }
+  .project-case .case-spread--sequence > figure {
+    grid-column: auto;
+    width: 100%;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  .project-case .case-sequence,
+  .project-case .case-sequence__panel { display: block; min-width: 0; }
+  .project-case .case-sequence { align-self: start; }
+  .project-case .case-sequence[data-driven="true"] .case-sequence__panel {
+    position: sticky;
+    top: 112px;
+  }
+  .project-case .case-sequence[data-driven="true"] .case-spread--sequence {
+    overflow-x: hidden;
+    scroll-snap-type: none;
+  }
+  .project-case .case-spread--sequence .project-detail__gallery-button {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    max-height: calc(100svh - 224px);
+    background: #171717;
+  }
+  .project-case .case-spread--sequence .project-detail__gallery-button img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .project-case .case-sequence__controls {
+    display: flex; align-items: center; gap: 6px; padding-bottom: 12px;
+  }
+  .project-case .case-sequence__hint {
+    display: flex; align-items: center; gap: 6px; flex: 1;
+    font-size: .75rem; line-height: 1.4; color: #d0cec8;
+  }
+  .project-case .case-sequence__hint svg { flex-shrink: 0; color: var(--orange); }
+  .project-case .case-sequence__count { font-size: .75rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .project-case .case-sequence__controls button {
+    display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0;
+    border: 1px solid #555; background: transparent; color: white; border-radius: 50%;
+  }
+  .project-case .case-sequence__controls button:disabled { opacity: .3; }
+  .project-case .case-sequence__controls button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .project-case .case-sequence__progress { display: block; height: 2px; margin-top: 16px; background: #363632; }
+  .project-case .case-sequence__progress span {
+    display: block; width: 100%; height: 100%; background: var(--orange); transform-origin: left;
+  }
+  .project-case .case-spread--sequence .project-detail__gallery-button:focus-visible {
+    outline-offset: -3px;
+  }
+  .project-case .case-story-continuation { margin-block: 0; }
 }
