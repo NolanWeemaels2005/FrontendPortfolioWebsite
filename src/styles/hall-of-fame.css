@@ -8,9 +8,9 @@
 .hall-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(14, minmax(0, 1fr));
+  grid-template-rows: repeat(15, minmax(0, 1fr));
   gap: clamp(.5rem, 1.2vw, 1rem);
-  aspect-ratio: 598 / 754;
+  aspect-ratio: 4 / 5;
 }
 
 .hall-tile {
@@ -22,15 +22,24 @@
   isolation: isolate;
 }
 
+.hall-tile--faux { grid-area: 5 / 2 / 8 / 3; }
+.hall-tile--faux .hall-tile__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 55%);
+}
+.hall-tile--faux .hall-tile__logo { z-index: 1; width: 25%; height: 55%; }
+.hall-tile--faux .hall-tile__image { object-position: 50% 75%; }
 .hall-tile--bnb { grid-area: 1 / 1 / 6 / 2; }
 .hall-tile--shift { grid-area: 1 / 2 / 5 / 4; }
-.hall-tile--cto { grid-area: 6 / 1 / 9 / 2; }
-.hall-tile--videjo { grid-area: 5 / 2 / 7 / 3; }
-.hall-tile--ferraawri { grid-area: 5 / 3 / 11 / 4; }
-.hall-tile--maison { grid-area: 7 / 2 / 11 / 3; }
-.hall-tile--erasmus { grid-area: 9 / 1 / 15 / 2; }
-.hall-tile--eisbar { grid-area: 11 / 2 / 15 / 3; }
-.hall-tile--bite-back { grid-area: 11 / 3 / 15 / 4; }
+.hall-tile--cto { grid-area: 6 / 1 / 10 / 2; }
+.hall-tile--videjo { grid-area: 5 / 3 / 8 / 4; }
+.hall-tile--ferraawri { grid-area: 10 / 1 / 16 / 2; }
+.hall-tile--maison { grid-area: 8 / 2 / 12 / 3; }
+.hall-tile--erasmus { grid-area: 8 / 3 / 12 / 4; }
+.hall-tile--eisbar { grid-area: 12 / 2 / 16 / 3; }
+.hall-tile--bite-back { grid-area: 12 / 3 / 16 / 4; }
 
 .hall-tile__link {
   position: absolute;
@@ -197,6 +206,9 @@
     background: var(--hall-accent);
     transform: none;
   }
+  .hall-grid .hall-tile--maison .hall-tile__media { aspect-ratio: 1; background: #fbf6e4; }
+  .hall-grid .hall-tile--maison .hall-tile__image { object-fit: contain; }
+  .hall-grid .hall-tile--faux .hall-tile__media { aspect-ratio: 3 / 2; }
   .hall-grid .hall-tile__link:is(:hover, :focus-visible) .hall-tile__media { transform: none; }
   .hall-grid .hall-tile__link:is(:hover, :focus-visible) .hall-tile__caption > svg { transform: none; }
   .hall-grid .hall-tile--bnb .hall-tile__media { background: var(--logo-motion-bnb-background); }

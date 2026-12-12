@@ -445,6 +445,19 @@
       "index": true,
       "imageWidth": 480,
       "imageHeight": 640
+    },
+    {
+      "path": "/portfolio/faux/",
+      "title": "FAUX branding en campagne | Nolan Design",
+      "description": "Een handgedrukte identiteit en bewustmakingscampagne over AI-beelden en desinformatie. Branding, promo en social media voor een fictieve schoolopdracht.",
+      "heading": "FAUX",
+      "intro": "FAUX is een fictieve organisatie die mensen laat stilstaan bij de AI-beelden die ze online delen.",
+      "image": "/assets/project-details/faux/image2-1600.webp",
+      "imageAlt": "FAUX bewustmakingscampagne op drie straataffiches",
+      "imageWidth": 1600,
+      "imageHeight": 1067,
+      "type": "project",
+      "index": true
     }
   ]
 }

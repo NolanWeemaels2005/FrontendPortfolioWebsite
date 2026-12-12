@@ -1,5 +1,5 @@
 /* Detail-page-only editorial system. Never target the shared site shell. */
-.project-case { --case-gap: clamp(.75rem, 1.2vw, 1.25rem); --case-corner: 0rem; --case-space: clamp(2.5rem, 6vw, 6rem); }
+.project-case { --case-gap: clamp(.75rem, 1.2vw, 1.25rem); --case-corner: 1.375rem; --case-space: clamp(2.5rem, 6vw, 6rem); }
 .project-case .case-header { gap: clamp(1.5rem, 3vw, 3rem); }
 .project-case .project-detail__title { max-width: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem var(--case-gap); padding-bottom: clamp(2rem, 4vw, 4rem); }
 .project-case .project-detail__title .eyebrow { grid-column: 1 / -1; margin: 0; color: var(--orange); }
@@ -36,6 +36,11 @@
 .project-case .case-sequence__controls,
 .project-case .case-sequence__progress { display: none; }
 .project-case .case-motion { margin: 0; }
+.project-case .case-social-videos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--case-gap); align-items: center; }
+.project-case .case-social-videos .case-motion video { aspect-ratio: auto; }
+@media (max-width: 48rem) {
+  .project-case .case-social-videos { grid-template-columns: 1fr; }
+}
 .project-case .case-motion video { display: block; width: 100%; height: auto; max-height: 80svh; aspect-ratio: 16 / 9; object-fit: contain; border-radius: var(--case-corner) 0; }
 .project-case .case-related { margin-top: clamp(3rem, 6vw, 6rem); border-top: 2px solid var(--orange); padding-top: 2rem; }
 .project-case .case-related h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 4rem); line-height: 1; text-transform: uppercase; margin: 0 0 2rem; }
@@ -84,7 +89,7 @@
 }
 
 /* A case reads as a sequence of spreads, with the writing between the work. */
-html body .project-case .project-detail__gallery-button { border-radius: 0; }
+html body .project-case .project-detail__gallery-button { border-radius: var(--case-corner) 0; }
 .project-case .project-detail__title .eyebrow {
   font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
 }

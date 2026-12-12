@@ -1,7 +1,7 @@
 // Years and services supplied by Nolan; context and credits from reviewed descriptions.
 // Missing facts stay absent rather than being inferred from mockups.
 export type CaseStudy = {
-  context: 'commission' | 'education' | 'concept' | 'collective' | 'passion';
+  context: 'commission' | 'education' | 'schoolConcept' | 'concept' | 'collective' | 'passion';
   role: string;
   status?: "inProgress";
   outputs: string[];
@@ -12,6 +12,7 @@ export type CaseStudy = {
 };
 
 export const projectCaseStudies: Record<string, CaseStudy> = {
+  'faux': { heroImage: 'faux', context: 'schoolConcept', role: 'brandConcept', outputs: ['identity', 'campaign', 'poster'], year: '2026', services: ['branding', 'promo', 'socialMedia'] },
   'bite-back': { heroImage: 'bite-back', context: 'passion', status: 'inProgress', role: 'brandConcept', outputs: ['rebrand', 'identity', 'packaging', 'campaign', 'interior', 'ordering'], year: '2026', services: ['branding', 'promo'] },
   'n-wah': { heroImage: 'n-wah', context: 'commission', role: 'identity', outputs: ['identity'], year: '2026', services: ['branding'] },
   'brussel-noord-basket': { heroImage: 'brussel-noord-basket', context: 'commission', role: 'identity', outputs: ['logo', 'identity'], year: '2026', services: ['branding', 'socialMedia', 'merchandise'] },

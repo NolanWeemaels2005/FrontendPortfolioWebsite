@@ -3,7 +3,7 @@ import assets from "./projectCaseAssets.json";
 
 export type ProjectStoryImage = { src: string; srcSet: string; width: number; height: number; alt: string };
 export type ProjectSpread = { layout: "full" | "pair" | "asymmetric" | "inset"; images: number[] };
-export type ProjectStory = { recommendationImage: ProjectStoryImage; images: ProjectStoryImage[]; spreads: ProjectSpread[]; video?: string; poster: string };
+export type ProjectStory = { recommendationImage: ProjectStoryImage; images: ProjectStoryImage[]; spreads: ProjectSpread[]; video?: string; videos?: { src: string; poster: string; title: string }[]; poster: string };
 type Asset = { width: number; height: number; variants: { src: string; width: number }[] };
 const inventory = assets as unknown as Record<string, Record<string, Asset>>;
 const cityToOceanSocialPhoto: Asset = {
@@ -36,6 +36,10 @@ const asymmetric = (...images: number[]): ProjectSpread => ({ layout: "asymmetri
 const inset = (...images: number[]): ProjectSpread => ({ layout: "inset", images });
 
 export const projectStories: Record<string, ProjectStory> = {
+  faux: {
+    ...story("faux", [[2,"FAUX — awareness campaign on three street posters"],[1,"FAUX — hand-printed white logo on black"],[10,"FAUX — campaign poster questioning an AI-generated story"],[3,"FAUX — campaign at a tram stop"],[4,"FAUX — street advertising display"],[5,"FAUX — campaign posters on a yellow wall"],[6,"FAUX — first logo sketches"],[7,"FAUX — development of the share-button symbol"],[8,"FAUX — carved lino block"],[9,"FAUX — hand-printed logo experiments"]], [asymmetric(1,2),pair(3,4),full(5),pair(6,7),pair(8,9)]),
+    videos: [1,2].map(number => ({ src: assetPath(`assets/project-details/faux/video${number}.mp4`), poster: assetPath(`assets/project-details/faux/video${number}-poster.jpg`), title: `FAUX — ${number === 1 ? "social media reel (9:16)" : "social media campaign (4:5)"}` })),
+  },
   "bite-back": story("bite-back", [[2,"BITE BACK — campaign photograph with branded takeaway bag"],[1,"BITE BACK — wordmark, mascot and illustrated brand pattern"],[3,"BITE BACK — burger and fries packaging"],[4,"BITE BACK — advertising posters"],[5,"BITE BACK — restaurant interior with mascot mural"],[6,"BITE BACK — digital ordering kiosks"]], [pair(1,2),full(3),pair(4,5)]),
   "n-wah": story("n-wah", [[5,"N/WAH — translucent identity card"],[1,"N/WAH — identity on green"],[2,"N/WAH — website design system"],[3,"N/WAH — mobile app icon"],[4,"N/WAH — browser identity"]], [asymmetric(1,3),full(2),inset(4)]),
   "brussel-noord-basket": story("brussel-noord-basket", [[2,"Brussel Noord Basket — team showing the backs of their club jerseys"],[1,"Brussel Noord Basket — club mark"],[6,"Brussel Noord Basket — embroidered crest"],[3,"Brussel Noord Basket — T-shirt on court"],[4,"Brussel Noord Basket — social profile"],[5,"Brussel Noord Basket — digital and merchandise applications"],[66,"Brussel Noord Basket — team portrait on the basketball court"],[67,"Brussel Noord Basket — club logo and jersey number detail"]], [pair(1,2),full(6),asymmetric(3,7),asymmetric(5,4)], "assets/hall-of-fame/bnb-logo.webm"),

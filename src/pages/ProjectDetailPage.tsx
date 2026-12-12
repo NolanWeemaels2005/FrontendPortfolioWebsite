@@ -211,6 +211,9 @@ export function ProjectDetailPage() {
             {storyParagraphs.slice(1).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           </div>}
         </Fragment>)}
+        {story.videos && <div className="case-social-videos">
+          {story.videos.map(video => <CaseMotion key={video.src} projectKey={facts?.heroImage} {...video} />)}
+        </div>}
         {story.video && <CaseMotion projectKey={facts?.heroImage} src={story.video} poster={story.poster} title={`${projectTitle} — ${t("case.identity")}`} />}
       </section>}
 

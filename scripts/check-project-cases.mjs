@@ -49,6 +49,11 @@ try {
           assert(markup.includes(`src="${story.video}"`), "BNB animation missing");
           for (const attribute of ["muted", "loop", "playsInline", "controls"]) assert(markup.includes(attribute));
         }
+        for (const video of story.videos || []) {
+          assert(existsSync(`public${video.src}`), `${project.slug}: missing video`);
+          assert(existsSync(`public${video.poster}`), `${project.slug}: missing video poster`);
+          assert(markup.includes(`src="${video.src}"`), `${project.slug}: video not rendered`);
+        }
         assert.equal((markup.match(/id="case-work"/g) || []).length, 1, `${project.slug}: duplicate work anchor`);
         assert(markup.indexOf(`src="${story.images[0].src}"`) < markup.indexOf('class="case-meta"'), `${project.slug}: opening image must precede metadata`);
       }

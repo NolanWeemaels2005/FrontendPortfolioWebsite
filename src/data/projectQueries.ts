@@ -53,9 +53,10 @@ type BackendProject = {
   images: string[];
 };
 
-const projectDataVersion = "v16";
-const fallbackLatestProjectSlug = "shift-festival-2026";
+const projectDataVersion = "v18";
+const fallbackLatestProjectSlug = "faux";
 const projectOrder = [
+  "faux",
   "find your light",
   "fc eisbar",
   "videjo",
@@ -173,6 +174,9 @@ function sortProjects(projects: Project[]) {
   return [...projects].sort((projectA, projectB) => {
     const orderA = projectOrderIndex(projectA);
     const orderB = projectOrderIndex(projectB);
+    // Keep the first curated project visible ahead of unranked API additions.
+    if (orderA === 0 && orderB !== 0) return -1;
+    if (orderB === 0 && orderA !== 0) return 1;
     const isUnknownBackendA = projectA.source === "backend" && !Number.isFinite(orderA);
     const isUnknownBackendB = projectB.source === "backend" && !Number.isFinite(orderB);
 

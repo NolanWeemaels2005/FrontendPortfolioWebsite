@@ -51,3 +51,17 @@ and preserves aspect ratios. Source hashes make the mapping auditable.
   but this is not a substitute for completing visual review on devices.
 
 No deployment or changes to the live website were performed.
+
+## FAUX (December 2026)
+
+FAUX was created through the production `/api/projects` endpoint as slug `faux`.
+The saved Dutch text, hero, SVG and three images were read back and verified.
+`src/data/fauxProject.json` holds the submitted copy and the French/English
+fallbacks: the deployed backend currently ignores translation fields.
+The supplied `Assets FAUX..zip` is the source for the ten responsive gallery
+images, the SVG, homepage thumbnail and two social video formats. Source image
+hashes and dimensions are recorded in `projectCaseAssets.json`. The videos were
+encoded to H.264 CRF 24 with faststart, preserving resolution and frame rate.
+The homepage uses HeroHomepageFAUX, the hall uses image5 plus a dark overlay and
+SVG, and the all-projects hover uses image4. The frontend changes require the
+normal GitHub Pages deployment separately from creating the backend record.

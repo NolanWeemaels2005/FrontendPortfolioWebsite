@@ -154,7 +154,7 @@ export function HallOfFameCard({ project, variant = "mosaic" }: { project: Proje
               onError={() => setVideoFailed(true)}
             />
           ) : null}
-          {media?.key === "shift" && project.logo ? (
+          {(media?.key === "shift" || media?.key === "faux") && project.logo ? (
             <img className="hall-tile__logo" src={project.logo} alt="" width="512" height="512" loading="lazy" decoding="async" />
           ) : null}
           {media?.key === "erasmus" && project.logo ? (

@@ -1,3 +1,4 @@
+import faux from "./fauxProject.json";
 import type { Project } from "../types/project";
 import { assetPath } from "../utils/asset";
 
@@ -7,6 +8,18 @@ const coverPath = assetPath("assets/project-covers/");
 const hallOfFamePath = assetPath("assets/hall-of-fame/");
 
 export const featuredProjects: Project[] = [
+  {
+    title: faux.title,
+    slug: "faux",
+    logo: assetPath("assets/project-details/faux/LogoFAUX.svg"),
+    cover: assetPath("assets/project-details/faux/image5-1600.webp"),
+    color: "#151818",
+    featured: true,
+    hallOfFame: { key: "faux", services: ["Branding", "Promo", "Social Media"] },
+    text: faux.text,
+    textTranslations: { nl: faux.textNl, fr: faux.textFr, en: faux.textEn },
+    summary: "Een handgedrukte identiteit en campagne die je laat twijfelen voor je deelt.",
+  },
   {
     title: "Brussel Noord Basket",
     titleKey: "project.brussel-noord-basket.title",

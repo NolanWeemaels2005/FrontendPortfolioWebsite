@@ -42,10 +42,10 @@ try {
   assert.equal(maison.isLoading, false, "La Maison is now available offline too");
 
   assert.deepEqual(featuredProjects.map((project) => project.hallOfFame.key), [
-    "bnb", "shift", "cto", "videjo", "ferraawri", "erasmus", "eisbar", "maison", "bite-back",
+    "faux", "bnb", "shift", "cto", "videjo", "ferraawri", "erasmus", "eisbar", "maison", "bite-back",
   ]);
   const alternateSlugs = [
-    "b-n-b", "shift-festival", "city-2-ocean", "videjo", "ferraawri",
+    "faux", "b-n-b", "shift-festival", "city-2-ocean", "videjo", "ferraawri",
     "erasmushogeschool-brussel", "fc-eisbär", "la-maison-des-3-garcons", "bite-back",
   ];
   const backendProjects = featuredProjects.map((project, index) => ({
@@ -57,11 +57,11 @@ try {
     logo: "",
     hallOfFame: undefined,
   }));
-  backendProjects.unshift({ ...backendProjects[1], id: "shift-old", slug: "shift-festival-2025", title: "Shift Festival 2025" });
+  backendProjects.unshift({ ...backendProjects[2], id: "shift-old", slug: "shift-festival-2025", title: "Shift Festival 2025" });
   backendProjects.push({ ...backendProjects[0], slug: "another-featured-project", title: "Another featured project" });
   const featured = selectFeaturedProjects(backendProjects);
-  assert.equal(featured.length, 9, "Aliases and API feature flags cannot add cards");
-  assert.equal(new Set(featured.map((project) => project.hallOfFame.key)).size, 9);
+  assert.equal(featured.length, 10, "Aliases and API feature flags cannot add cards");
+  assert.equal(new Set(featured.map((project) => project.hallOfFame.key)).size, 10);
   for (const [index, project] of featured.entries()) {
     assert.equal(project.id, `backend-${index}`, "A known alias resolves to the correct API project");
     assert.equal(project.slug, alternateSlugs[index], "API detail routes stay intact");
@@ -79,7 +79,7 @@ try {
   const disabled = readInitialQuery(undefined);
   assert.equal(disabled.isLoading, false);
   assert.equal(disabled.isFetching, false);
-  console.log("Project checks passed: loading, local fallback, nine unique featured projects, aliases, metadata and local assets.");
+  console.log("Project checks passed: loading, local fallback, ten unique featured projects, aliases, metadata and local assets.");
 } finally {
   await server.close();
 }
