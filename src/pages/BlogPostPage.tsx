@@ -8,6 +8,7 @@ import { blogApi, BlogApiError } from "../data/blogApi";
 import { blogDate, httpLink, blogFields, mediaForSection, type MediaSection, type BlogPost } from "../utils/blog";
 import { BlogMediaGallery } from "../components/blog/BlogMediaGallery";
 import { BlogMeta } from "../components/blog/BlogMeta";
+import { blogImageProps } from "../utils/blogImages";
 
 function Sources({ text }: { text: string }) {
   const parts = text.split(/(https?:\/\/[^\s<>]+)/g);
@@ -54,7 +55,7 @@ export function BlogPostPage() {
   return <article className="blog-page blog-post" lang={language}>
     <BlogMeta title={post.title} description={post.summary} post={post} />
     <header className={`blog-post-header${heroUrl ? " blog-post-header--immersive" : " blog-container"}`}>
-      {hero && heroUrl && <div className="blog-post-cover"><img src={heroUrl} alt={hero.caption || post.title} fetchPriority="high" decoding="async" /></div>}
+      {hero && heroUrl && <div className="blog-post-cover"><img {...blogImageProps(heroUrl, true)} alt={hero.caption || post.title} fetchPriority="high" decoding="async" /></div>}
       <div className={heroUrl ? "blog-post-header__content blog-container" : undefined}>
         <Link className="back-link" to="/blog/" data-cursor="soft"><ArrowLeft size={22} aria-hidden="true" /><ButtonTextStagger text={t("blog.all")} /></Link>
         <div className="blog-post-header__heading">

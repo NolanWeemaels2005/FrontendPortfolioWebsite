@@ -108,6 +108,8 @@
 html {
   background: var(--black);
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scrollbar-gutter: stable;
   overscroll-behavior-y: none;
 }
@@ -3741,16 +3743,6 @@ body.about-route .about-story__sticky {
   transform: translateY(-.3125rem);
 }
 
-.not-found-project__logo {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 2;
-  width: min(58%, 9.375rem);
-  max-height: 3.625rem;
-  object-fit: contain;
-  transform: translate(-50%, -50%);
-}
 
 .not-found-project__title {
   position: absolute;
@@ -5621,7 +5613,7 @@ body.about-route .about-story__sticky {
   }
 }
 
-@media (max-width: 64rem) {
+@media (max-width: 75rem), (pointer: coarse) {
   body.about-route .about-story {
     --about-story-height: auto;
     height: auto !important;
@@ -6033,10 +6025,6 @@ body.about-route .about-story__sticky {
     min-height: 5.75rem;
   }
 
-  .not-found-project__logo {
-    width: min(62%, 7.375rem);
-    max-height: 3rem;
-  }
 
   .admin-page {
     padding: calc(6.5rem + env(safe-area-inset-top)) 0 4.5rem;
@@ -6238,7 +6226,7 @@ body.about-route .about-story__sticky {
   letter-spacing: 0;
 }
 
-@media (max-width: 64rem) {
+@media (max-width: 75rem), (pointer: coarse) {
   .about-story__controls {
     width: calc(100% - (var(--page-gutter) * 2));
     display: flex;
@@ -6565,7 +6553,7 @@ body.about-route .about-story__sticky {
 }
 
 /* Keep horizontal travel tied to native scrolling, including keyboard navigation. */
-@media (min-width: 1025px) {
+@media (min-width: 75.0625rem) and (hover: hover) and (pointer: fine) {
   body.about-route .about-story__sticky { position: sticky; top: 0; }
 }
 .image-reveal__frame.is-intro {
@@ -6831,13 +6819,10 @@ body.about-route .about-story__sticky {
 
 .home-section-edge { visibility: hidden; }
 
-.about-skills__portrait--color,
 .menu-preview-card::after {
   clip-path: var(--unfold-closed);
   transition: clip-path .45s cubic-bezier(.25, .1, .25, 1);
 }
-
-/* Keep the monochrome layer intact while a separate color layer unfolds. */
 
 .menu-preview-card::after,
 .menu-preview-card.is-active::after {
@@ -6850,12 +6835,11 @@ body.about-route .about-story__sticky {
   opacity: .92;
 }
 
-.about-skills__portrait-frame:is(:hover, :focus-visible) .about-skills__portrait--color, .menu-preview-card.is-active::after {
+.menu-preview-card.is-active::after {
   clip-path: var(--unfold-open);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .about-skills__portrait--color,
   .menu-preview-card::after {
     animation: none !important;
     transition: none !important;
@@ -6894,9 +6878,6 @@ body:is(.portfolio-route, .about-route, .contact-route, .blog-route) .hero-overl
   z-index: 2;
 }
 
-.about-skills__portrait--color {
-  filter: none;
-}
 
 .about-skills__portrait-frame:focus-visible {
   outline: 3px solid var(--orange);

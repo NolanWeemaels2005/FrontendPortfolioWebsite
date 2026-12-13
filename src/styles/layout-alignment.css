@@ -42,7 +42,7 @@ html body .project-case .project-detail__gallery-button { border-radius: var(--s
   html body .about-story__controls { width: 100%; margin-inline: 0; }
 }
 
-@media (max-width: 64rem) {
+@media (max-width: 75rem), (pointer: coarse) {
   html body.about-route .about-story__intro {
     left: auto;
     right: auto;

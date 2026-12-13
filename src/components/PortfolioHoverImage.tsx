@@ -13,7 +13,7 @@ export function PortfolioHoverImage(image: Props) {
     const frame = frameRef.current;
     if (!frame) return;
     const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const compact = window.matchMedia("(max-width: 64rem)");
+    const compact = window.matchMedia("(max-width: 75rem), (pointer: coarse)");
     const link = frame.closest("a");
     const request = () => setRequested(true);
     let nearby = false;

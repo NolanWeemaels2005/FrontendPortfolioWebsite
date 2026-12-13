@@ -59,7 +59,7 @@ export function KaaiModal({ open, onClose }: KaaiModalProps) {
         <div className="kaai-popup__layout">
         <div className="kaai-popup__visual">
           <img className="kaai-popup__logo" src={assetPath("assets/kaai/logo-outline.svg")} alt="Kaai." width="621" height="261" />
-          <img className="kaai-popup__team" src={assetPath("assets/kaai/team.png")} alt={text.team} width="1339" height="1088" />
+          <img className="kaai-popup__team" src={assetPath("assets/kaai/team.webp")} alt={text.team} width="1339" height="1088" decoding="async" />
         </div>
         <div className="kaai-popup__content">
           <h2 className="kaai-popup__title" id={titleId}><span>{text.first}</span><span>{text.second} <em>{text.accent}</em>.</span></h2>

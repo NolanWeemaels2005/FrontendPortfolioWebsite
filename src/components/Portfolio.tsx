@@ -82,7 +82,7 @@ export function Portfolio({ variant = "default" }: PortfolioProps) {
                 key={project.slug}
                 onBlur={() => setPreviewProject(null)}
                 onClick={(event) => {
-                  if (hoverImage && window.matchMedia("(max-width: 64rem) and (hover: none)").matches
+                  if (hoverImage && window.matchMedia("(hover: none) and (pointer: coarse)").matches
                     && event.detail !== 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
                     && previewProject !== project.slug) {
                     event.preventDefault();

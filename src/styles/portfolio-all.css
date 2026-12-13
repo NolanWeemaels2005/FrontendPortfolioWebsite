@@ -63,7 +63,7 @@ body.portfolio-route .portfolio--showcase .project-card:focus-visible {
   outline-offset: 6px;
 }
 
-@media (max-width: 64rem) {
+@media (max-width: 75rem), (pointer: coarse) {
   /* The image carries the shape; titles and services sit directly on the page. */
   body.portfolio-route .portfolio--showcase .hall-grid > .hall-tile,
   body.portfolio-route .portfolio--showcase .hall-grid .hall-tile__link {
