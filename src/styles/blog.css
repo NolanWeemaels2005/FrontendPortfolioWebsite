@@ -6,7 +6,6 @@ body.blog-route, body.admin-route { background: #111; }
 .blog-hero h1 em { font-family: var(--font-display); font-style: normal; color: var(--orange); font-weight: 900; }
 .blog-hero p { max-width: 43rem; font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.6; }
 .blog-hero time { display: block; margin-top: 2rem; }
-.blog-hero--post h1 { font-size: clamp(2.4rem, 5.5vw, 5.5rem); max-width: 23ch; }
 .blog-list-section, .blog-article { padding-block: clamp(3rem, 7vw, 6rem); }
 .blog-list-section > h2 { font-size: 2.5rem; margin-bottom: 2rem; }
 .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }

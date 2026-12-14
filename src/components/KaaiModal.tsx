@@ -53,7 +53,7 @@ export function KaaiModal({ open, onClose }: KaaiModalProps) {
 
   if (!open) return null;
   return createPortal(
-    <div className="kaai-modal" role="dialog" aria-modal="true" aria-labelledby={titleId} lang={language} data-lenis-prevent>
+    <div className="kaai-modal" role="dialog" aria-modal="true" aria-labelledby={titleId} lang={language}>
       <div className="kaai-popup" ref={panelRef}>
         <button ref={closeRef} type="button" className="kaai-popup__close" data-cursor="soft" onClick={onClose}>{text.close}</button>
         <div className="kaai-popup__layout">

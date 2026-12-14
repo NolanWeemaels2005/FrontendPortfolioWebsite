@@ -31,7 +31,7 @@ try {
     for (const image of story.images) assert(image.src.startsWith('/assets/project-details/') || (slug === 'city-to-ocean' && image.src === '/assets/services/social-media-1800.jpg'), `${slug}: unapproved imagery`);
   }
   for (const language of ['nl', 'fr', 'en']) {
-    globalThis.window = { localStorage: { getItem: () => language } };
+    globalThis.window = { history: { state: null }, localStorage: { getItem: () => language } };
     for (const project of allProjects) {
       const markup = renderToStaticMarkup(React.createElement(MemoryRouter, { initialEntries: [`/portfolio/${project.slug}/`] },
         React.createElement(LanguageProvider, null,

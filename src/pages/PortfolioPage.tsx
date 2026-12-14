@@ -57,7 +57,7 @@ export function PortfolioPage() {
       <ScrollSectionEdge color="#000" />
       <div ref={contentRef} id="page-content" className="portfolio-showcase-content">
         <LogoStrip />
-        <Portfolio variant="showcase" />
+        <Portfolio />
       </div>
     </>
   );

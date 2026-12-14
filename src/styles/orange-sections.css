@@ -12,9 +12,7 @@
 .home-services--orange .home-services__row { border-color: rgb(0 0 0 / 35%); }
 .home-services--orange .home-services__row { color: #111; }
 .home-services--orange .home-services__row::after { opacity: 0; transition: opacity 300ms ease; }
-.home-services--orange .home-services__row.is-expanded,
 .home-services--orange .home-services__row:focus-visible { color: white; }
-.home-services--orange .home-services__row.is-expanded::after,
 .home-services--orange .home-services__row:focus-visible::after { opacity: 1; background: linear-gradient(100deg, rgb(0 0 0 / 75%), rgb(0 0 0 / 25%)); }
 .home-services--orange .home-services__row:focus-visible { outline-color: #111; }
 .about-approach { background: var(--orange); color: #111; padding-block: clamp(3rem, 7vw, 7rem); border-radius: clamp(2rem, 5vw, 5rem) 0 0 0; }

@@ -20,6 +20,7 @@ export function HallOfFameCard({ project, variant = "mosaic" }: { project: Proje
   const cardRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [nearViewport, setNearViewport] = useState(false);
+  const [imageRequested, setImageRequested] = useState(false);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(() => (
@@ -41,18 +42,18 @@ export function HallOfFameCard({ project, variant = "mosaic" }: { project: Proje
     && media?.key === "cto" && /cto-(bottle|poster-landscape)\.webp$/.test(imageSrc || "");
 
   useEffect(() => {
-    if (!animated) return;
     const card = cardRef.current;
     if (!card) return;
     const preloadObserver = new IntersectionObserver(([entry]) => {
       setNearViewport(entry.isIntersecting);
+      if (entry.isIntersecting) setImageRequested(true);
       if (!entry.isIntersecting) setVideoReady(false);
     }, { rootMargin: "300px" });
     const playbackObserver = new IntersectionObserver(([entry]) => {
       setVisible(entry.isIntersecting);
     });
     preloadObserver.observe(card);
-    playbackObserver.observe(card);
+    if (animated) playbackObserver.observe(card);
     return () => {
       preloadObserver.disconnect();
       playbackObserver.disconnect();
@@ -131,8 +132,8 @@ export function HallOfFameCard({ project, variant = "mosaic" }: { project: Proje
           <img
             className={`hall-tile__image${containedMedia ? " hall-tile__image--contained" : ""}`}
             style={media?.video && videoReady && !reducedMotion && !videoFailed ? { opacity: 0 } : undefined}
-            src={imageSrc}
-            srcSet={(hallImageVariants as Record<string, string>)[imageSrc || ""]}
+            src={imageRequested ? imageSrc : undefined}
+            srcSet={imageRequested ? (hallImageVariants as Record<string, string>)[imageSrc || ""] : undefined}
             sizes={imageSizes}
             alt=""
             loading="lazy"

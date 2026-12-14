@@ -12,7 +12,6 @@ export type MarqueeImage = {
 type ThreeDMarqueeProps = {
   images: MarqueeImage[];
   className?: string;
-  onImageClick?: (image: MarqueeImage, index: number) => void;
 };
 
 const compactMarqueeQuery = "(max-width: 51.25rem)";
@@ -46,7 +45,7 @@ function splitColumns(images: MarqueeImage[], columnCount: number, itemsPerColum
   ));
 }
 
-export function ThreeDMarquee({ images, className = "", onImageClick }: ThreeDMarqueeProps) {
+export function ThreeDMarquee({ images, className = "" }: ThreeDMarqueeProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = rootRef.current;
@@ -71,7 +70,7 @@ export function ThreeDMarquee({ images, className = "", onImageClick }: ThreeDMa
   const columns = splitColumns(images, columnCount, itemsPerColumn);
 
   return (
-    <div ref={rootRef} className={`three-d-marquee ${className}`} aria-hidden={onImageClick ? undefined : true}>
+    <div ref={rootRef} className={`three-d-marquee ${className}`} aria-hidden="true">
       <div className="three-d-marquee__scene">
         {columns.map((columnImages, columnIndex) => (
           <div className="three-d-marquee__column" key={columnIndex}>
@@ -79,7 +78,6 @@ export function ThreeDMarquee({ images, className = "", onImageClick }: ThreeDMa
               {[0, 1].map((groupIndex) => (
                 <div className="three-d-marquee__group" key={groupIndex}>
                   {columnImages.map((image, imageIndex) => {
-                    const absoluteIndex = imageIndex * columnCount + columnIndex;
                     const coverSrcSet = responsiveImageSrcSet(image.src, 320, 960);
                     const isPriorityImage = columnIndex === (isCompact ? 1 : 3) && groupIndex === 0 && imageIndex === 2;
                     const content = (
@@ -114,19 +112,6 @@ export function ThreeDMarquee({ images, className = "", onImageClick }: ThreeDMa
                         ) : null}
                       </>
                     );
-
-                    if (onImageClick) {
-                      return (
-                        <button
-                          className="three-d-marquee__item"
-                          type="button"
-                          onClick={() => onImageClick(image, absoluteIndex % images.length)}
-                          key={`${image.src}-${columnIndex}-${groupIndex}-${imageIndex}`}
-                        >
-                          {content}
-                        </button>
-                      );
-                    }
 
                     if (image.href) {
                       return (

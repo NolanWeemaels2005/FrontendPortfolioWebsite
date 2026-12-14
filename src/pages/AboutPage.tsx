@@ -71,6 +71,7 @@ export function AboutPage() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
   useScrollReveal();
 
   function scrollStory(direction: -1 | 1) {
@@ -94,53 +95,81 @@ export function AboutPage() {
 
     const desktop = window.matchMedia("(min-width: 51.3125rem)");
     let frame = 0;
+    let measureFrame = 0;
     let maxStoryX = 0;
+    let sectionTop = 0;
+    let previousDistance = -1;
+    let visible = false;
+    const progress = progressRef.current;
+    const sticky = section.querySelector<HTMLElement>(".about-story__sticky")!;
 
     const update = () => {
       frame = 0;
       if (!desktop.matches) return;
-      const distance = Math.min(maxStoryX, Math.max(0, -section.getBoundingClientRect().top));
-      track.style.setProperty("--story-x", `${-distance}px`);
-      section.style.setProperty("--story-progress", `${maxStoryX ? distance / maxStoryX : 0}`);
+      const distance = Math.min(maxStoryX, Math.max(0, window.scrollY - sectionTop));
+      if (distance === previousDistance) return;
+      previousDistance = distance;
+      // Write only to the two moving layers, not inherited variables on every card.
+      track.style.transform = `translate3d(${-distance}px, 0, 0)`;
+      if (progress) progress.style.transform = `scaleX(${maxStoryX ? distance / maxStoryX : 0})`;
     };
     const scheduleUpdate = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
+      if (visible && !frame) frame = window.requestAnimationFrame(update);
     };
     const measure = () => {
+      measureFrame = 0;
       if (desktop.matches) {
         maxStoryX = Math.max(0, track.scrollWidth - section.clientWidth);
-        section.style.setProperty("--about-story-height", `${window.innerHeight}px`);
-        section.style.height = `${window.innerHeight + maxStoryX}px`;
-        track.scrollLeft = 0;
+        sectionTop = section.getBoundingClientRect().top + window.scrollY;
+        // CSS uses 100svh: Safari's collapsing toolbar must not resize the scroll range.
+        const height = `${sticky.clientHeight + maxStoryX}px`;
+        if (section.style.height !== height) section.style.height = height;
+        if (track.scrollLeft) track.scrollLeft = 0;
+        previousDistance = -1;
+        update();
       } else {
         section.style.removeProperty("height");
-        section.style.removeProperty("--about-story-height");
-        section.style.removeProperty("--story-progress");
-        track.style.removeProperty("--story-x");
+        track.style.removeProperty("transform");
+        progress?.style.removeProperty("transform");
+        previousDistance = -1;
       }
-      scheduleUpdate();
+    };
+    const scheduleMeasure = () => {
+      if (!measureFrame) measureFrame = window.requestAnimationFrame(measure);
     };
     const onFocus = (event: FocusEvent) => {
       if (!desktop.matches) return;
       const card = (event.target as HTMLElement).closest<HTMLElement>(".story-card");
       if (!card) return;
       const distance = Math.min(maxStoryX, Math.max(0, card.offsetLeft - (section.clientWidth - card.offsetWidth) / 2));
-      window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top + distance, behavior: "instant" });
+      window.scrollTo({ top: sectionTop + distance, behavior: "instant" });
     };
-    const observer = new ResizeObserver(measure);
+    const observer = new ResizeObserver(scheduleMeasure);
     observer.observe(track);
+    observer.observe(sticky);
+    if (section.parentElement) observer.observe(section.parentElement);
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) scheduleMeasure();
+    }, { rootMargin: "100px" });
+    visibility.observe(section);
     measure();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", measure);
-    desktop.addEventListener("change", measure);
+    window.addEventListener("resize", scheduleMeasure);
+    desktop.addEventListener("change", scheduleMeasure);
     track.addEventListener("focusin", onFocus);
     return () => {
       window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(measureFrame);
       observer.disconnect();
+      visibility.disconnect();
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", measure);
-      desktop.removeEventListener("change", measure);
+      window.removeEventListener("resize", scheduleMeasure);
+      desktop.removeEventListener("change", scheduleMeasure);
       track.removeEventListener("focusin", onFocus);
+      section.style.removeProperty("height");
+      track.style.removeProperty("transform");
+      progress?.style.removeProperty("transform");
     };
   }, []);
 
@@ -280,7 +309,7 @@ export function AboutPage() {
             </div>
 
             <div className="about-story__progress" aria-hidden="true">
-              <span />
+              <span ref={progressRef} />
             </div>
           </div>
         </section>

@@ -35,7 +35,7 @@ export function usePortfolioMotion(rootRef: RefObject<HTMLDivElement | null>) {
         const image = card.querySelector<HTMLImageElement>(".hall-tile__image, .project-card__logo");
         const state = { visible: false, done: false, image, load: () => {} };
         state.load = () => {
-          if (state.done || !state.visible || (image && !image.complete)) return;
+          if (state.done || !state.visible || (image && (!image.getAttribute("src") || !image.complete))) return;
           state.done = true;
           if (!reduced.matches && (!image || image.naturalWidth > 0) && !card.contains(document.activeElement)) {
             card.classList.add("portfolio-motion-enter");

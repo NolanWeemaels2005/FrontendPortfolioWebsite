@@ -17,6 +17,7 @@ const navPreviewItems = [
 export function Navigation() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [previewsRequested, setPreviewsRequested] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activePreview, setActivePreview] = useState<string | null>(null);
   const previewGridRef = useRef<HTMLDivElement>(null);
@@ -119,7 +120,9 @@ export function Navigation() {
           type="button"
           aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
           aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
+          onPointerEnter={() => setPreviewsRequested(true)}
+          onFocus={() => setPreviewsRequested(true)}
+          onClick={() => { setPreviewsRequested(true); setOpen((value) => !value); }}
         >
           <span className="menu-icon" aria-hidden="true">
             <span />
@@ -175,7 +178,7 @@ export function Navigation() {
                 className={`menu-preview-card ${activePreviewHref === item.href ? "is-active" : ""} ${currentPreviewHref === item.href ? "is-current" : ""}`}
                 key={item.href}
               >
-                <img src={item.image} style={{ objectPosition: item.position }} alt={item.alt} width="900" height="1200" loading="lazy" decoding="async" fetchPriority="low" />
+                <img src={previewsRequested ? item.image : undefined} style={{ objectPosition: item.position }} alt={item.alt} width="900" height="1200" loading="lazy" decoding="async" fetchPriority="low" />
               </figure>
             ))}
           </div>
