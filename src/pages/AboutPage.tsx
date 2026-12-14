@@ -1,3 +1,4 @@
+import { OpeningSection } from "../components/OpeningSection";
 import "../styles/about-hero.css";
 import "../styles/orange-sections.css";
 import { ScrollSectionEdge } from "../components/ScrollSectionEdge";
@@ -213,7 +214,7 @@ export function AboutPage() {
           </div>
         </section>
 
-        <section className="about-approach" aria-labelledby="about-approach-heading">
+        <OpeningSection><section className="about-approach" aria-labelledby="about-approach-heading">
           <div className="section-container about-approach__inner">
             <header>
               <p className="about-approach__eyebrow">{t("about.approach.eyebrow")}</p>
@@ -231,7 +232,7 @@ export function AboutPage() {
               </Link>
             </div>
           </div>
-        </section>
+        </section></OpeningSection>
 
         <section className="about-story" ref={sectionRef}>
           <div className="about-story__sticky">

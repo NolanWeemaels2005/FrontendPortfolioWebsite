@@ -7,8 +7,8 @@
 .project-case .case-intro { grid-column: 1 / -1; max-width: 65ch; margin: 0; font-size: clamp(1.1rem, 1.6vw, 1.6rem); line-height: 1.5; text-wrap: pretty; }
 .project-case .case-feature__image { margin: 0; min-width: 0; }
 .project-case.project-detail .project-detail__gallery-button { display: block; width: 100%; padding: 0; overflow: hidden; border: 0; border-radius: var(--case-corner) 0; background: transparent; }
-.project-case .project-detail__gallery-button img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; background: transparent; transition: transform .5s ease; }
-.project-case .project-detail__gallery-button:hover img { opacity: 1; transform: scale(1.015); }
+.project-case .project-detail__gallery-button img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; background: transparent; transition: none; }
+.project-case .project-detail__gallery-button:hover img { opacity: 1; transform: none; }
 .project-case .project-detail__gallery-button:focus-visible,
 .project-case .case-related__card:focus-visible { outline: 2px solid var(--orange); outline-offset: .5rem; }
 .project-case .case-opening__info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; padding-block: clamp(1.5rem, 3vw, 3rem); border-bottom: 1px solid currentColor; }
@@ -118,7 +118,7 @@ html body .project-case .project-detail__gallery-button { border-radius: var(--c
 @media (max-width: 75rem), (pointer: coarse) {
   body .project-case { padding-top: 7rem; }
   body .project-case .case-header { gap: 1.25rem; }
-  body .project-case .back-link { min-height: 44px; font-size: .8125rem; font-weight: 500; text-transform: none; color: #d0cec8; }
+  body .project-case .back-link { min-height: 44px; font-size: .8125rem; font-weight: 800; text-transform: none; color: var(--orange); }
   body .project-case .project-detail__title { gap: .75rem; padding-bottom: 1.75rem; }
   body .project-case .project-detail__title h1 { font-size: clamp(2.75rem, 8.5vw, 5.5rem); line-height: 1; text-align: left; }
   body .project-case .project-detail__title p.case-intro { margin-top: .5rem; }
@@ -206,3 +206,5 @@ html body .project-case .project-detail__gallery-button { border-radius: var(--c
   }
   .project-case .case-story-continuation { margin-block: 0; }
 }
+
+.project-case button.back-link { padding: 0; border: 0; background: transparent; color: var(--orange); font-family: inherit; font-size: inherit; font-weight: 800; cursor: pointer; }

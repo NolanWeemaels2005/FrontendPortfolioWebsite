@@ -19,8 +19,14 @@ export function useScrollReveal() {
     const observedElements = new Set<HTMLElement>();
 
     const observeRevealElements = () => {
+      for (const element of observedElements) {
+        if (!element.isConnected) {
+          observer.unobserve(element);
+          observedElements.delete(element);
+        }
+      }
       document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((element) => {
-        if (element.classList.contains("is-revealed") || observedElements.has(element)) return;
+        if (observedElements.has(element)) return;
 
         observedElements.add(element);
         observer.observe(element);
@@ -30,15 +36,11 @@ export function useScrollReveal() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-
           const element = entry.target as HTMLElement;
-          element.classList.add("is-revealed");
-          observedElements.delete(element);
-          observer.unobserve(element);
+          element.classList.toggle("is-revealed", entry.isIntersecting || element.contains(document.activeElement));
         });
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.12 },
+      { threshold: 0 },
     );
 
     observeRevealElements();

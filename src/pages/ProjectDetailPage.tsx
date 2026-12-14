@@ -1,7 +1,8 @@
+import { CaseArtwork } from "../components/CaseArtwork";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { ButtonTextStagger } from "../components/ButtonTextStagger";
 import { useCombinedProjectsQuery, useProjectQuery } from "../data/projectQueries";
 import { useScrollReveal } from "../hooks/useScrollReveal";
@@ -24,6 +25,8 @@ const projectSlugAliases: Record<string, string> = {
 
 export function ProjectDetailPage() {
   useScrollReveal();
+  const navigate = useNavigate();
+  const canGoBack = typeof window.history.state?.idx === "number" && window.history.state.idx > 0;
   const { language, t } = useLanguage();
   const { slug } = useParams();
   const canonicalSlug = slug ? projectSlugAliases[slug] || slug : slug;
@@ -136,7 +139,7 @@ export function ProjectDetailPage() {
     .map(({ item }) => item);
 
   const renderStoryArtwork = (image: ProjectStoryImage, index: number, layout: ProjectSpread["layout"] = "full") => (
-    <figure className="case-feature__image" key={image.src}>
+    <CaseArtwork key={image.src}>
       <button type="button" className="project-detail__gallery-button" data-cursor="image"
         onClick={() => setActiveImageIndex(index)} aria-label={`${t("case.openImage")} ${index + 1}: ${projectTitle}`}>
         <img src={image.src} srcSet={image.srcSet}
@@ -144,17 +147,17 @@ export function ProjectDetailPage() {
           alt={image.alt} width={image.width} height={image.height}
           loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" />
       </button>
-    </figure>
+    </CaseArtwork>
   );
 
   return (
     <section className="project-detail project-case section-black">
       <div className="section-container project-detail__hero case-header">
         <div className="project-detail__topbar">
-          <Link to="/portfolio/" className="back-link" data-cursor="soft">
-            <ArrowLeft aria-hidden="true" size={22} />
-            <ButtonTextStagger text={t("project.back")} />
-          </Link>
+          <button type="button" className="back-link" data-cursor="soft" onClick={() => canGoBack ? navigate(-1) : navigate("/portfolio/")}>
+            <ArrowLeft aria-hidden="true" size={22} strokeWidth={3} />
+            <ButtonTextStagger text={canGoBack ? t("project.previous") : t("project.back")} />
+          </button>
           {isLoggedIn ? (
             <Link to={`/beheer/?project=${project.slug}`} className="btn btn--primary project-detail__edit" data-cursor="merge">
               <ButtonTextStagger text="Bewerk" />

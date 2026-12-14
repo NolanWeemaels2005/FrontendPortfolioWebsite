@@ -74,7 +74,7 @@
 .portfolio--showcase .project-card__services > span {
   padding: .18em .45em .24em;
   background: rgba(20, 20, 20, .87);
-  border-radius: 1px;
+  border-radius: .3rem 0 .3rem 0;
 }
 .portfolio--showcase .project-card:is(:hover, :focus-visible) .project-card__services {
   opacity: 1;

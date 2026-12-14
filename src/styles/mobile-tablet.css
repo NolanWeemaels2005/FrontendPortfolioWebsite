@@ -37,7 +37,7 @@ body .logo-strip .logo-rail {
     align-items: center;
     min-height: 2rem;
     padding: .4rem .7rem;
-    border-radius: .375rem;
+    border-radius: .3rem 0 .3rem 0;
     background: #292929;
     color: #fff;
     overflow-wrap: anywhere;

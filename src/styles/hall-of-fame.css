@@ -138,7 +138,7 @@
 .hall-tile__services > span {
   padding: .18em .45em .24em;
   background: rgba(20, 20, 20, .87);
-  border-radius: 1px;
+  border-radius: .3rem 0 .3rem 0;
 }
 
 .hall-tile__caption {
@@ -256,7 +256,7 @@
   .hall-grid .hall-tile__services > span {
     background: #292929;
     padding: .25rem .5rem;
-    border-radius: .25rem;
+    border-radius: .3rem 0 .3rem 0;
   }
 }
 @media (max-width: 37.5rem) {

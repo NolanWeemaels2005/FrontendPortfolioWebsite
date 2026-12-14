@@ -1,3 +1,4 @@
+import { OpeningSection } from "../components/OpeningSection";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import ImageReveal from "../components/lightswind/ImageReveal";
@@ -232,7 +233,7 @@ export function HomePage() {
 
           <RecentWork projects={projects} />
 
-          <HomeServices />
+          <OpeningSection className="opening-section--services"><HomeServices /></OpeningSection>
 
           <div className="home-overview__stats-screen" id="home-overview-stats">
             <header className="home-overview__heading">

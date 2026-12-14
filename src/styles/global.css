@@ -3429,12 +3429,12 @@ body.about-route .about-story__sticky {
   border: .1875rem solid var(--orange);
   border-radius: 1.375rem 0 1.375rem 0;
   background: #151515;
-  transition: transform 0.45s var(--ease), opacity 0.3s ease;
+  transition: none;
 }
 
 .project-detail__gallery-button:hover img {
-  transform: scale(1.04);
-  opacity: 0.9;
+  transform: none;
+  opacity: 1;
 }
 
 .project-lightbox {

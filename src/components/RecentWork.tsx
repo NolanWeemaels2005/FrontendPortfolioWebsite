@@ -1,12 +1,20 @@
-import { useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { getProjectCaseStudy } from "../data/projectCaseStudies";
 import { portfolioHoverImages } from "../data/portfolioHoverImages";
 import { useLanguage } from "../i18n/LanguageContext";
 import type { Project } from "../types/project";
 import "../styles/recent-work.css";
+import "../styles/site-motion.css";
+import { useArtworkReveal } from "../hooks/useArtworkReveal";
 
 const services = ["branding", "webdesign", "promo", "socialMedia", "merchandise"];
+
+function RecentArtwork({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useArtworkReveal(ref);
+  return <div ref={ref} className="recent-work__image">{children}</div>;
+}
 
 export function RecentWork({ projects }: { projects: Project[] }) {
   const { t } = useLanguage();
@@ -37,9 +45,9 @@ export function RecentWork({ projects }: { projects: Project[] }) {
       <div className="recent-work__grid" id="recent-work-projects">
         {matchingProjects.map(({ project, facts, image }) => (
           <Link className="recent-work__card" key={project.slug} to={`/portfolio/${project.slug}/`} data-cursor="project">
-            <div className="recent-work__image">
+            <RecentArtwork>
               <img {...image} sizes="(max-width: 640px) 90vw, (max-width: 1024px) 46vw, 23vw" alt="" loading="lazy" decoding="async" />
-            </div>
+            </RecentArtwork>
             <h3>{project.titleKey ? t(project.titleKey) : project.title}</h3>
             <p>{facts.services.map(value => t(`portfolio.service.${value}`)).join(" · ")}</p>
           </Link>

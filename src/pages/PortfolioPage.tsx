@@ -1,5 +1,6 @@
+import { usePortfolioMotion } from "../hooks/usePortfolioMotion";
 import { ScrollSectionEdge } from "../components/ScrollSectionEdge";
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Hero } from "../components/Hero";
 import { ThreeDMarquee } from "../components/lightswind/3d-marquee";
 import { LogoStrip } from "../components/LogoStrip";
@@ -23,6 +24,8 @@ const landingProjects = [
 
 export function PortfolioPage() {
   useScrollReveal();
+  const contentRef = useRef<HTMLDivElement>(null);
+  usePortfolioMotion(contentRef);
   const { t } = useLanguage();
   const { data: projects = [] } = useCombinedProjectsQuery();
   const marqueeImages = landingProjects.map((landing) => {
@@ -52,7 +55,7 @@ export function PortfolioPage() {
         />
       </div>
       <ScrollSectionEdge color="#000" />
-      <div id="page-content" className="portfolio-showcase-content">
+      <div ref={contentRef} id="page-content" className="portfolio-showcase-content">
         <LogoStrip />
         <Portfolio variant="showcase" />
       </div>
