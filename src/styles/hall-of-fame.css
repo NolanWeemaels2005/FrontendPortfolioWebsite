@@ -83,7 +83,7 @@
 .hall-tile--bnb :is(.hall-tile__image, .hall-tile__video),
 .hall-tile--eisbar :is(.hall-tile__image, .hall-tile__video) { mix-blend-mode: screen; }
 .hall-tile--bnb :is(.hall-tile__image, .hall-tile__video) { object-fit: contain; padding: 12%; }
-.hall-tile--eisbar :is(.hall-tile__image, .hall-tile__video) { object-fit: contain; padding: 12%; }
+.hall-tile--eisbar :is(.hall-tile__image, .hall-tile__video) { object-fit: contain; padding: 20%; }
 .hall-tile__logo {
   position: absolute;
   inset: 50% auto auto 50%;
@@ -293,7 +293,7 @@
   background: var(--logo-motion-eisbar-background);
 }
 .hall-tile--home.hall-tile--eisbar :is(.hall-tile__image, .hall-tile__video) {
-  padding: 20%;
+  padding: 26%;
 }
 .hall-tile--home.hall-tile--shift .hall-tile__logo {
   width: 30%;
@@ -323,4 +323,22 @@
 /* Read the projects in their curated order when the three columns collapse. */
 @media (max-width: 61.25rem) {
   .project-hall--classic .project-hall__column { display: contents; }
+}
+
+/* Let the page show through behind Hall of Fame artwork, including during reveals. */
+:is(.hall-grid, .project-hall--classic) .hall-tile,
+:is(.hall-grid, .project-hall--classic) .hall-tile .hall-tile__link,
+:is(.hall-grid, .project-hall--classic) .hall-tile .hall-tile__media {
+  background: transparent;
+}
+
+/* These logo animations retain their own colored canvas. */
+:is(.hall-grid, .project-hall--classic) .hall-tile--bnb .hall-tile__media {
+  background: var(--logo-motion-bnb-background);
+}
+:is(.hall-grid, .project-hall--classic) .hall-tile--videjo .hall-tile__media {
+  background: var(--logo-motion-videjo-background);
+}
+:is(.hall-grid, .project-hall--classic) .hall-tile--eisbar .hall-tile__media {
+  background: var(--logo-motion-eisbar-background);
 }
