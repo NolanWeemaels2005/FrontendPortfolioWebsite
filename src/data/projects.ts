@@ -46,7 +46,7 @@ export const featuredProjects: Project[] = [
     cover: `${hallOfFamePath}shift.webp`,
     color: "#19b6c7",
     featured: true,
-    hallOfFame: { key: "shift", services: ["Branding", "Promo", "Merchandise"] },
+    hallOfFame: { key: "shift", services: ["Branding", "Promo", "Social Media", "Merchandise"] },
     summary: "Festivalvisuals met een speelse, opvallende en jonge uitstraling.",
     summaryKey: "project.shift-festival.summary",
   },

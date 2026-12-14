@@ -33,13 +33,36 @@
 }
 @media (prefers-reduced-motion: reduce) { .home-services--orange .home-services__row::after { transition: none; } }
 
-/* Keep captions on the orange surface so previews need no darkening. */
-.home-services--orange .home-services__row { --service-caption-height: clamp(6rem, 10vw, 10rem); }
+/* The preview floats above the list; rows retain their original height. */
+.home-services--orange .home-services__row:focus-visible { height: clamp(5rem, 8vw, 9rem); color: #111; }
 .home-services--orange .home-services__row::after { display: none; }
-.home-services--orange .home-services__row.is-expanded,
-.home-services--orange .home-services__row:focus-visible { color: #111; height: calc(var(--service-caption-height) + clamp(12rem, 26vw, 28rem)); }
-.home-services--orange .home-services__image { top: var(--service-caption-height); height: calc(100% - var(--service-caption-height)); border-radius: 1.375rem 0 1.375rem 0; }
 .home-services--orange .home-services__copy { padding-left: 0; }
-.home-services--orange .home-services__row.is-expanded .home-services__arrow,
-.home-services--orange .home-services__row:focus-visible .home-services__arrow { top: calc(var(--service-caption-height) / 2 - .75rem); bottom: auto; }
-.home-services--orange .home-services__row.is-expanded { padding-bottom: 1rem; border-bottom-color: transparent; }
+.service-hover-preview {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: min(16rem, 25vw, calc(100vw - 2rem));
+  height: min(11rem, 30vh);
+  z-index: 10000;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: .75rem 0 .75rem 0;
+  background: #292929;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%) scale(.92);
+  transition: opacity .2s ease, transform .3s ease, visibility .2s;
+}
+.service-hover-preview.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
+.service-hover-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (hover: none), (pointer: coarse) { .service-hover-preview { display: none; } }
+@media (prefers-reduced-motion: reduce) { .service-hover-preview { transition: none; } }
+
+@media (max-width: 40rem) {
+  .home-services--orange .home-services__row,
+  .home-services--orange .home-services__row:focus-visible { height: auto; min-height: 7rem; }
+  .home-services--orange .home-services__copy { padding-block: 1.25rem; padding-right: 2rem; }
+  .home-services--orange .home-services__copy h3 { font-size: clamp(2rem, 8.5vw, 3.4rem); line-height: 1.05; }
+  .home-services--orange .home-services__copy p { font-size: .75rem; line-height: 1.4; margin-top: .5rem; }
+  .home-services--orange .home-services__arrow { width: 1.5rem; right: 0; bottom: 1.25rem; }
+}

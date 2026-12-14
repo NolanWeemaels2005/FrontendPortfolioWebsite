@@ -6,6 +6,7 @@ import { previewImageUrl } from "../utils/asset";
 
 // Reserve each SVG's viewBox ratio before lazy loading; SVGs have no intrinsic pixel size.
 const logoRatios: Record<string, number> = {
+  faux: 189.87 / 262.36,
   bnb: 1, shift: 957.64 / 648.67, cto: 1142.88 / 385.74,
   videjo: 1, ferraawri: 1016.83 / 574.68, erasmus: 785.78 / 579.29,
   eisbar: 1, maison: 1094.54 / 456.5, "bite-back": 1868.18 / 867.71,

@@ -5,6 +5,7 @@ import { ScrollSectionEdge } from "../components/ScrollSectionEdge";
 import { ProcessMedia } from "../components/ProcessMedia";
 import { HeroScrollCue } from "../components/HeroScrollCue";
 import "../styles/home-landing.css";
+import { RecentWork } from "../components/RecentWork";
 import { HomeServices } from "../components/HomeServices";
 import { ProjectHallOfFame } from "../components/ProjectHallOfFame";
 import { useCombinedProjectsQuery, useLatestProjectQuery } from "../data/projectQueries";
@@ -228,6 +229,8 @@ export function HomePage() {
               </CountUpNumber>
             </ImageReveal>
           </div>
+
+          <RecentWork projects={projects} />
 
           <HomeServices />
 

@@ -270,7 +270,7 @@
 
 /* The homepage keeps its staggered three-column cards and project names. */
 .project-hall--classic .hall-tile--home {
-  --hall-border-width: .25rem;
+  --hall-border-width: 0rem;
   grid-area: auto;
   min-height: 0;
   aspect-ratio: 10 / 11;
@@ -313,7 +313,7 @@
   transform: translateY(-100%);
 }
 @media (max-width: 40rem) {
-  .project-hall--classic .hall-tile--home { --hall-border-width: .1875rem; }
+  .project-hall--classic .hall-tile--home { --hall-border-width: 0rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .project-hall--classic .project-hall__column { transform: none; }

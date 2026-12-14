@@ -23,6 +23,7 @@
 
 /* Balance compact marks against the wide wordmarks, including SVG whitespace. */
 .portfolio--showcase .project-card__logo:is(
+  [data-project-logo="faux"],
   [data-project-logo="brussel-noord-basket"],
   [data-project-logo="fc-eisbar"],
   [data-project-logo="happy-dancers"]
@@ -52,9 +53,9 @@
 /* Use the site's asymmetric frame, without glow or a changing card silhouette. */
 body.portfolio-route .portfolio--showcase .project-card .project-card__logo-wrap,
 body.portfolio-route .portfolio--showcase .project-card:is(:hover, :focus-visible) .project-card__logo-wrap {
-  border: 2px solid var(--portfolio-showcase-orange);
+  border: 0;
   border-radius: 1.375rem 0 1.375rem 0;
-  background: #000;
+  background: #1b1b1b;
   box-shadow: none;
   transform: none;
 }

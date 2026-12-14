@@ -1,7 +1,7 @@
 import assets from "./projectCaseAssets.json";
 import { assetPath } from "../utils/asset";
 
-// Only used by the portfolio overview's All Projects cards.
+// Shared preview imagery for All Projects and the homepage recent work.
 export const portfolioHoverImages = Object.fromEntries(
   Object.entries(assets).map(([slug, project]) => {
     const image = slug === "faux" ? assets.faux["4"] : project["2"];
