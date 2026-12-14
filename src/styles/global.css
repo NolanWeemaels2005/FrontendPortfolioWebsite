@@ -1963,9 +1963,9 @@ body.home-route .site-footer {
   -webkit-backdrop-filter: blur(.5rem);
 }
 
-@media (min-width: 61.3125rem) and (max-width: 80rem) {
+@media (min-width: 51.3125rem) and (max-width: 80rem) {
   .home-overview__content {
-    grid-template-columns: minmax(18.75rem, 0.8fr) minmax(31.25rem, 1.2fr);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: clamp(3rem, 5vw, 5rem);
   }
 
@@ -2250,9 +2250,9 @@ body.home-route .site-footer {
 
 .home-overview__content {
   display: grid;
-  grid-template-columns: minmax(22.5rem, 0.82fr) minmax(38.75rem, 1.18fr);
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   align-items: start;
-  gap: clamp(6rem, 10vw, 13rem);
+  gap: clamp(2rem, 6vw, 8rem);
 }
 
 .home-overview__profile {
@@ -2293,7 +2293,7 @@ body.home-route .site-footer {
 .home-overview__stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(6rem, 8vw, 9rem) clamp(5rem, 8vw, 10rem);
+  gap: clamp(3rem, 6vw, 9rem) clamp(1rem, 3vw, 5rem);
   margin: 0;
   padding-top: 0.35rem;
 }
@@ -2323,7 +2323,7 @@ body.home-route .site-footer {
 
 .home-overview__stat dd {
   margin: clamp(0.95rem, 1.35vw, 1.55rem) 0 0;
-  font-size: clamp(7rem, 10vw, 12rem);
+  font-size: clamp(4rem, 8vw, 12rem);
   font-weight: 950;
   line-height: 0.75;
   letter-spacing: 0;
@@ -2357,7 +2357,7 @@ body.home-route .site-footer {
   filter: none;
 }
 
-@media (max-width: 61.25rem) {
+@media (max-width: 51.25rem) {
   .home-overview__content {
     grid-template-columns: 1fr;
     gap: 4rem;
@@ -2527,7 +2527,7 @@ body.home-route .site-footer {
   transform: translateX(.25rem);
 }
 
-@media (max-width: 61.25rem) {
+@media (max-width: 51.25rem) {
   .project-hall__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3059,7 +3059,7 @@ body.about-route .about-story__sticky {
   line-height: 1.08;
 }
 
-@media (max-width: 68.75rem) {
+@media (max-width: 51.25rem) {
   body.about-route .about-story {
     --about-story-height: 100svh;
     height: var(--about-story-height);
@@ -3109,7 +3109,7 @@ body.about-route .about-story__sticky {
 
 }
 
-@media (max-width: 61.25rem) {
+@media (max-width: 51.25rem) {
   body.about-route .nav,
   body.contact-route .nav {
     min-height: 4.125rem;
@@ -4849,7 +4849,7 @@ body.about-route .about-story__sticky {
   }
 }
 
-@media (max-width: 61.25rem) {
+@media (max-width: 51.25rem) {
   .section-container,
   .footer-top,
   .footer-bottom,
@@ -4909,7 +4909,7 @@ body.about-route .about-story__sticky {
   }
 }
 
-@media (min-width: 40.0625rem) and (max-width: 61.25rem) {
+@media (min-width: 40.0625rem) and (max-width: 51.25rem) {
   .hero-copy {
     width: min(86vw, 45rem);
   }
@@ -5273,7 +5273,7 @@ body.about-route .about-story__sticky {
   }
 }
 
-@media (max-width: 61.25rem) {
+@media (max-width: 51.25rem) {
   body.portfolio-route .nav {
     min-height: 4.125rem;
     padding: 1rem;
@@ -5446,7 +5446,7 @@ body.about-route .about-story__sticky {
   }
 }
 
-@media (max-width: 61.25rem), (max-height: 47.5rem) {
+@media (max-width: 51.25rem), (max-height: 47.5rem) {
   .overlay-inner {
     width: 100%;
     min-height: 0;
@@ -5465,7 +5465,7 @@ body.about-route .about-story__sticky {
   }
 }
 
-@media (min-width: 61.3125rem) and (max-width: 75rem) {
+@media (min-width: 51.3125rem) and (max-width: 75rem) {
   .footer-top {
     gap: 3rem;
   }
@@ -5475,7 +5475,7 @@ body.about-route .about-story__sticky {
   }
 }
 
-@media (max-width: 61.25rem) {
+@media (max-width: 51.25rem) {
   .footer-logo img {
     width: 10rem;
   }
@@ -5509,7 +5509,7 @@ body.about-route .about-story__sticky {
 }
 
 /* Consolidated phone and tablet layout */
-@media (max-width: 68.75rem) {
+@media (max-width: 51.25rem) {
   .home-overview__content {
     grid-template-columns: 1fr;
     gap: 4.5rem;
@@ -5619,7 +5619,7 @@ body.about-route .about-story__sticky {
   }
 }
 
-@media (max-width: 75rem), (pointer: coarse) {
+@media (max-width: 51.25rem) {
   body.about-route .about-story {
     --about-story-height: auto;
     height: auto !important;
@@ -6232,7 +6232,7 @@ body.about-route .about-story__sticky {
   letter-spacing: 0;
 }
 
-@media (max-width: 75rem), (pointer: coarse) {
+@media (max-width: 51.25rem) {
   .about-story__controls {
     width: calc(100% - (var(--page-gutter) * 2));
     display: flex;
@@ -6559,7 +6559,7 @@ body.about-route .about-story__sticky {
 }
 
 /* Keep horizontal travel tied to native scrolling, including keyboard navigation. */
-@media (min-width: 75.0625rem) and (hover: hover) and (pointer: fine) {
+@media (min-width: 51.3125rem) {
   body.about-route .about-story__sticky { position: sticky; top: 0; }
 }
 .image-reveal__frame.is-intro {
@@ -6693,7 +6693,7 @@ body.about-route .about-story__sticky {
 
 /* The software strip shares the bottom row with the profile caption. */
 
-@media (min-width: 68.751rem) {
+@media (min-width: 51.3125rem) {
   .home-overview__content {
     grid-template-rows: auto 1fr;
     row-gap: clamp(3rem, 4vw, 5rem);
@@ -6726,7 +6726,7 @@ body.about-route .about-story__sticky {
   }
 }
 
-@media (max-width: 68.75rem) {
+@media (max-width: 51.25rem) {
   .home-overview__profile-caption {
     margin-top: -2rem;
   }
@@ -6912,7 +6912,7 @@ body:is(.portfolio-route, .about-route, .contact-route, .blog-route) .hero-overl
 
 
 /* Fit desktop menus to the browser viewport, including laptop display scaling. */
-@media (min-width: 61.3125rem), (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+@media (min-width: 51.3125rem), (min-width: 48rem) and (hover: hover) and (pointer: fine) {
   .overlay {
     padding: clamp(5rem, 9dvh, 6.6rem) clamp(2rem, 5.8vw, 7rem) clamp(1rem, 3dvh, 3rem);
     justify-content: center;
@@ -6999,3 +6999,9 @@ body:is(.portfolio-route, .about-route, .contact-route, .blog-route) .hero-overl
 @media (prefers-reduced-motion: reduce) {
   :is(.project-card, .project-hall-card) :is(.project-card__label, .project-hall-card__label) svg { transition: none; transform: none; }
 }
+
+/* Flatten each moving strip; individual tiles do not need GPU layers. */
+.three-d-marquee__column,
+.three-d-marquee__track,
+.three-d-marquee__group { transform-style: flat; }
+.three-d-marquee__item { transform: none; }

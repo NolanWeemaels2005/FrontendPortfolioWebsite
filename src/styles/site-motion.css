@@ -24,8 +24,8 @@ body.home-route .opening-section--services > .home-services.home-services--orang
   .opening-section { clip-path: none !important; }
 }
 
-.opening-section .home-services__heading { transform: translateX(var(--opening-title-x, 0px)); }
-@media (prefers-reduced-motion: reduce) { .opening-section .home-services__heading { transform: none; } }
+.opening-section .home-services__heading { width: fit-content; max-width: 100%; transform: translateX(var(--opening-title-x, 0px)); }
+@media (prefers-reduced-motion: reduce) { .opening-section .home-services__heading { width: fit-content; max-width: 100%; transform: none; } }
 
 /* A restrained entrance keeps the overview readable and leaves hover captions alone. */
 @media (prefers-reduced-motion: no-preference) {

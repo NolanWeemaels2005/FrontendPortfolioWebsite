@@ -31,7 +31,7 @@ html body .hero.portfolio-showcase-hero .hero-copy::before {
   display: none !important;
 }
 
-html body .hero.portfolio-showcase-hero .hero-copy {
+html body:is(.portfolio-route, .about-route, .contact-route, .blog-route) .hero.portfolio-showcase-hero .hero-copy {
   position: absolute;
   top: auto;
   bottom: 8rem;
@@ -128,7 +128,7 @@ html body .home-landing__media::after {
 body.initial-loader-active .hero-scroll-cue { visibility: hidden; }
 
 @media (max-width: 40rem) {
-  html body .hero.portfolio-showcase-hero .hero-copy {
+  html body:is(.portfolio-route, .about-route, .contact-route, .blog-route) .hero.portfolio-showcase-hero .hero-copy {
     bottom: 7rem;
     text-align: center;
   }

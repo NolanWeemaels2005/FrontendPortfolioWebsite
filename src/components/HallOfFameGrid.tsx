@@ -34,6 +34,7 @@ export function HallOfFameCard({ project, variant = "mosaic" }: { project: Proje
   const slides = media?.slides;
   const title = project.titleKey ? t(project.titleKey) : project.title;
   const animated = Boolean(media?.video || (slides && slides.length > 1));
+  const imageSizes = `(max-width: 600px) calc(100vw - 2rem), (max-width: 820px) 46vw, ${variant === "home" ? "50vw" : media?.key === "shift" ? "63vw" : "31vw"}`;
   const playing = animated && visible && pageVisible && !reducedMotion;
   const imageSrc = slidesReady && !reducedMotion ? slides?.[activeSlide] : project.cover;
   const containedMedia = variant !== "home"
@@ -44,9 +45,8 @@ export function HallOfFameCard({ project, variant = "mosaic" }: { project: Proje
     const card = cardRef.current;
     if (!card) return;
     const preloadObserver = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      setNearViewport(true);
-      preloadObserver.disconnect();
+      setNearViewport(entry.isIntersecting);
+      if (!entry.isIntersecting) setVideoReady(false);
     }, { rootMargin: "300px" });
     const playbackObserver = new IntersectionObserver(([entry]) => {
       setVisible(entry.isIntersecting);
@@ -82,13 +82,15 @@ export function HallOfFameCard({ project, variant = "mosaic" }: { project: Proje
     // Decode the small, optimized set before starting so rapid cuts never flash blank.
     void Promise.all(slides.map((src) => {
       const image = new Image();
+      image.sizes = imageSizes;
+      image.srcset = (hallImageVariants as Record<string, string>)[src] || "";
       image.src = src;
       return image.decode();
     })).then(() => {
       if (!cancelled) setSlidesReady(true);
     }).catch(() => { /* Keep the cover when a mockup cannot load. */ });
     return () => { cancelled = true; };
-  }, [nearViewport, reducedMotion, slides]);
+  }, [nearViewport, reducedMotion, slides, imageSizes]);
 
   useEffect(() => {
     if (!playing || !slidesReady || !slides?.length) return;
@@ -131,7 +133,7 @@ export function HallOfFameCard({ project, variant = "mosaic" }: { project: Proje
             style={media?.video && videoReady && !reducedMotion && !videoFailed ? { opacity: 0 } : undefined}
             src={imageSrc}
             srcSet={(hallImageVariants as Record<string, string>)[imageSrc || ""]}
-            sizes="(max-width: 600px) calc(100vw - 2rem), (max-width: 1024px) 46vw, 50vw"
+            sizes={imageSizes}
             alt=""
             loading="lazy"
             decoding="async"

@@ -15,7 +15,7 @@ type ThreeDMarqueeProps = {
   onImageClick?: (image: MarqueeImage, index: number) => void;
 };
 
-const compactMarqueeQuery = "(max-width: 64rem)";
+const compactMarqueeQuery = "(max-width: 51.25rem)";
 
 function useCompactMarquee() {
   const [isCompact, setIsCompact] = useState(() => (
@@ -66,7 +66,8 @@ export function ThreeDMarquee({ images, className = "", onImageClick }: ThreeDMa
   }, []);
   const isCompact = useCompactMarquee();
   const columnCount = isCompact ? 3 : 5;
-  const itemsPerColumn = isCompact ? 6 : 8;
+  // Four rows per loop retain coverage without oversized composited tracks.
+  const itemsPerColumn = 4;
   const columns = splitColumns(images, columnCount, itemsPerColumn);
 
   return (
@@ -87,7 +88,7 @@ export function ThreeDMarquee({ images, className = "", onImageClick }: ThreeDMa
                           className="three-d-marquee__cover"
                           src={image.src}
                           srcSet={coverSrcSet}
-                          sizes="(max-width: 40rem) 48vw, (max-width: 64rem) 30vw, 18vw"
+                          sizes="(max-width: 40rem) 48vw, (max-width: 51.25rem) 30vw, 18vw"
                           alt={image.alt}
                           width="640"
                           height="800"

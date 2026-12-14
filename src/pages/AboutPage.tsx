@@ -92,7 +92,7 @@ export function AboutPage() {
     const track = trackRef.current;
     if (!section || !track) return;
 
-    const desktop = window.matchMedia("(min-width: 75.0625rem) and (hover: hover) and (pointer: fine)");
+    const desktop = window.matchMedia("(min-width: 51.3125rem)");
     let frame = 0;
     let maxStoryX = 0;
 

@@ -18,7 +18,7 @@
 @media (hover: hover) {
   .portfolio .project-filter-options button:not([aria-pressed="true"]):hover { background: rgb(0 0 0 / 8%); }
 }
-@media (max-width: 75rem), (pointer: coarse) {
+@media (max-width: 51.25rem) {
   .portfolio .project-filters__body { grid-template-columns: 1fr; }
 }
 @media (max-width: 40rem) {

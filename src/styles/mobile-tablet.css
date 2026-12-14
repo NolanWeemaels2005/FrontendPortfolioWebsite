@@ -4,7 +4,7 @@ body .logo-strip .logo-rail {
   animation-duration: 65s;
 }
 
-@media (max-width: 75rem), (pointer: coarse) {
+@media (max-width: 51.25rem) {
   body.portfolio-route .three-d-marquee__scene {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -126,7 +126,7 @@ body .logo-strip .logo-rail {
   body .overlay.open { overflow-y: auto; overscroll-behavior: contain; }
 }
 
-@media (min-width: 40.0625rem) and (max-width: 75rem), (min-width: 40.0625rem) and (pointer: coarse) {
+@media (min-width: 40.0625rem) and (max-width: 51.25rem) {
   body.portfolio-route .three-d-marquee__scene { inset-inline: -40%; }
 }
 
@@ -138,7 +138,7 @@ body .logo-strip .logo-rail {
 }
 
 /* Quiet project labels leave the visual identity to the work itself. */
-@media (max-width: 75rem), (pointer: coarse) {
+@media (max-width: 51.25rem) {
   body .portfolio--showcase .project-card__mobile-services { gap: .25rem .75rem; margin-top: .25rem; font-size: .8125rem; font-weight: 400; color: #b7b5ae; }
   body .portfolio--showcase .project-card__mobile-services > span { min-height: 0; padding: 0; border-radius: 0; background: transparent; color: inherit; }
   body .portfolio--showcase .project-card__label { font-weight: 500; text-transform: none; padding-top: .875rem; }
@@ -146,13 +146,13 @@ body .logo-strip .logo-rail {
   body .portfolio--showcase .project-grid { row-gap: 3rem; }
   body .portfolio .project-filters { border-radius: 0; border-inline: 0; background: transparent; }
 }
-@media (min-width: 40.0625rem) and (max-width: 75rem), (min-width: 40.0625rem) and (pointer: coarse) {
+@media (min-width: 40.0625rem) and (max-width: 51.25rem) {
   body .portfolio--showcase .project-grid { align-items: start; }
   body .portfolio--showcase .project-card:nth-child(even) { margin-top: 0; }
 }
 
-/* Tablet portrait and landscape share a layout, including large touch screens. */
-@media (min-width: 40.0625rem) and (max-width: 75rem), (min-width: 40.0625rem) and (pointer: coarse) {
+/* Compact tablets use this layout; wider screens share the desktop layout. */
+@media (min-width: 40.0625rem) and (max-width: 51.25rem) {
   html body #nav { min-height: 5rem; }
   html body #nav :is(.menu-btn, .nav-talk, .nav-logo) { top: 50%; translate: 0 -50%; transform: none; }
   html body #nav .menu-btn { width: 44px; height: 44px; padding: 0; justify-content: center; }

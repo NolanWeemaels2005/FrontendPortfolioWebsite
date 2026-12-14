@@ -173,7 +173,7 @@
 .project-hall--classic .project-hall__heading h2 { margin: 0; }
 
 /* Touch layouts use readable cards in the same order as the project list. */
-@media (max-width: 75rem), (pointer: coarse) {
+@media (max-width: 51.25rem) {
   .hall-grid {
     aspect-ratio: auto;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -321,7 +321,7 @@
 }
 
 /* Read the projects in their curated order when the three columns collapse. */
-@media (max-width: 61.25rem) {
+@media (max-width: 51.25rem) {
   .project-hall--classic .project-hall__column { display: contents; }
 }
 

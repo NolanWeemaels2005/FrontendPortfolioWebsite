@@ -86,3 +86,15 @@
 
 /* The in-flow labels are only shown by the mobile/tablet layout. */
 .project-card__mobile-services { display: none; }
+
+/* Touch previews use the desktop frames too, independent of layout width. */
+@media (hover: none) and (pointer: coarse) {
+  .portfolio--showcase .project-card--image-hover.is-touch-preview .project-card__hover-frame.is-ready,
+  .portfolio--showcase .project-card--image-hover.is-touch-preview .project-card__hover-frame.is-ready .project-card__hover-image {
+    transform: translate3d(0, 0, 0);
+  }
+  .portfolio--showcase .project-card.is-touch-preview .project-card__services {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -12,26 +12,20 @@ export function PortfolioHoverImage(image: Props) {
   useEffect(() => {
     const frame = frameRef.current;
     if (!frame) return;
-    const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const compact = window.matchMedia("(max-width: 75rem), (pointer: coarse)");
     const link = frame.closest("a");
     const request = () => setRequested(true);
-    let nearby = false;
-    const pointerChanged = () => { if (nearby && (pointer.matches || compact.matches)) request(); };
     link?.addEventListener("focus", request);
-    pointer.addEventListener("change", pointerChanged);
-    compact.addEventListener("change", pointerChanged);
+    link?.addEventListener("pointerenter", request);
     const observer = new IntersectionObserver(([entry]) => {
-      nearby = entry.isIntersecting;
-      setNear(nearby);
-      if (entry.isIntersecting && (pointer.matches || compact.matches)) setRequested(true);
+      setNear(entry.isIntersecting);
+      setRequested(entry.isIntersecting || link === document.activeElement);
+      if (!entry.isIntersecting && link !== document.activeElement) setReady(false);
     }, { rootMargin: "250px" });
     observer.observe(frame.parentElement || frame);
     return () => {
       observer.disconnect();
       link?.removeEventListener("focus", request);
-      pointer.removeEventListener("change", pointerChanged);
-      compact.removeEventListener("change", pointerChanged);
+      link?.removeEventListener("pointerenter", request);
     };
   }, []);
 
@@ -47,6 +41,6 @@ export function PortfolioHoverImage(image: Props) {
 
   return <span ref={frameRef} className={`project-card__hover-frame${ready ? " is-ready" : ""}${near ? " is-near" : ""}`} aria-hidden="true">
     {requested && <img ref={imageRef} className="project-card__hover-image" {...image}
-      sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 46vw, 31vw" alt="" decoding="async" fetchPriority="low" />}
+      sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 820px) 46vw, 31vw" alt="" decoding="async" fetchPriority="low" />}
   </span>;
 }
