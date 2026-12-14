@@ -8,7 +8,7 @@
 .project-case .case-feature__image { margin: 0; min-width: 0; }
 .project-case.project-detail .project-detail__gallery-button { display: block; width: 100%; padding: 0; overflow: hidden; border: 0; border-radius: var(--case-corner) 0; background: transparent; }
 .project-case .project-detail__gallery-button img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; background: transparent; transition: none; }
-.project-case .project-detail__gallery-button:hover img { opacity: 1; transform: none; }
+.project-case .project-detail__gallery-button:hover img { transform: none; }
 .project-case .project-detail__gallery-button:focus-visible,
 .project-case .case-related__card:focus-visible { outline: 2px solid var(--orange); outline-offset: .5rem; }
 .project-case .case-opening__info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; padding-block: clamp(1.5rem, 3vw, 3rem); border-bottom: 1px solid currentColor; }

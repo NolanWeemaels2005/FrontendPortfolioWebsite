@@ -13,24 +13,9 @@ body.home-route .opening-section--services > .home-services.home-services--orang
 }
 .project-case .case-artwork { overflow: clip; }
 @media (prefers-reduced-motion: no-preference) {
-  .case-feature__opening .artwork-loaded .project-detail__gallery-button {
-    animation: case-hero-load .95s cubic-bezier(.22, 1, .36, 1) both;
+  :is(.case-artwork, .recent-work__image).artwork-prepared:not(.artwork-loaded) img {
+    visibility: hidden;
   }
-  :is(.case-artwork, .recent-work__image).artwork-loaded img {
-    animation: artwork-load .65s cubic-bezier(.22, 1, .36, 1);
-  }
-  .case-gallery .case-artwork.artwork-loaded img {
-    animation-duration: 1.3s;
-    animation-timing-function: cubic-bezier(.25, .1, .25, 1);
-  }
-}
-@keyframes case-hero-load {
-  from { clip-path: inset(0 7% 24% 7%); }
-  to { clip-path: inset(0); }
-}
-@keyframes artwork-load {
-  from { opacity: .3; }
-  to { opacity: 1; }
 }
 @media (max-width: 40rem) {
   .opening-section--services { margin-block: 1rem; }
