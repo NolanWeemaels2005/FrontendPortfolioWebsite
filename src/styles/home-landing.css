@@ -116,7 +116,7 @@ body.home-route {
 
 /* Hints share the exact coordinates of their project previews. */
 .home-overview__project-screen .image-reveal__hint-grid {
-  display: none;
+  display: block;
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -129,21 +129,4 @@ body.home-route {
   color: #fff;
   opacity: .28;
   pointer-events: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .home-overview__project-screen .image-reveal__hint-grid { display: block; }
-}
-
-/* Logo contours sit above the hero video, behind the headline and controls. */
-.home-landing__background {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.home-star-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
 }

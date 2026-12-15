@@ -37,3 +37,15 @@ body.home-route .opening-section--services > .home-services.home-services--orang
   from { opacity: .35; translate: 0 16px; }
   to { opacity: 1; translate: 0 0; }
 }
+
+/* Avoid Safari seams around independently composited text and service rows. */
+@media (any-pointer: coarse) {
+  .opening-section--services { clip-path: none !important; }
+  .opening-section--services .home-services__heading { transform: none; }
+  .opening-section--services .home-services__row {
+    isolation: auto;
+    overflow: visible;
+    transition: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}

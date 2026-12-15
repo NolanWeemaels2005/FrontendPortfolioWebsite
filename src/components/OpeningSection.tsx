@@ -6,6 +6,8 @@ export function OpeningSection({ className = "", ...props }: HTMLAttributes<HTML
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const node = ref.current!;
+    // Touch browsers render this as a plain section, avoiding clipped layer seams.
+    if (window.matchMedia("(any-pointer: coarse), (prefers-reduced-motion: reduce)").matches) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let visible = true;
