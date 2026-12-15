@@ -5,6 +5,8 @@ export function useArtworkReveal(ref: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
     const node = ref.current;
     if (!node) return;
+    // Let native image loading and scrolling handle touch galleries without per-image masks.
+    if (window.matchMedia("(any-pointer: coarse), (prefers-reduced-motion: reduce)").matches) return;
     const image = node.querySelector("img");
     const isDetailGallery = Boolean(node.closest(".case-gallery"));
     const isCaseArtwork = node.classList.contains("case-artwork");

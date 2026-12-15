@@ -6891,3 +6891,24 @@ body:is(.portfolio-route, .about-route, .contact-route, .blog-route) .hero-overl
 .three-d-marquee__track,
 .three-d-marquee__group { transform-style: flat; }
 .three-d-marquee__item { transform: none; }
+
+/* Touch devices use nine static tiles instead of oversized animated 3D tracks. */
+body.portfolio-route .three-d-marquee--light .three-d-marquee__scene {
+  inset: -55% -25%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  perspective: none;
+  transform: perspective(75rem) rotateX(40deg) rotateZ(-16deg) scale(1.1);
+  transform-style: flat;
+}
+body.portfolio-route .three-d-marquee--light .three-d-marquee__track {
+  animation: none;
+  transform: none;
+  will-change: auto;
+}
+body.portfolio-route .three-d-marquee--light .three-d-marquee__item { box-shadow: none; }
+
+body.portfolio-route .three-d-marquee--light .three-d-marquee__column,
+body.portfolio-route .three-d-marquee--light .three-d-marquee__track,
+body.portfolio-route .three-d-marquee--light .three-d-marquee__group { height: 100%; }
+body.portfolio-route .three-d-marquee--light .three-d-marquee__group { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+body.portfolio-route .three-d-marquee--light .three-d-marquee__item { aspect-ratio: auto; }

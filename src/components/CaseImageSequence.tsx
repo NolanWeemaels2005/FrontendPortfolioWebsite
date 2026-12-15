@@ -19,7 +19,7 @@ export function CaseImageSequence({ children, count, label, layout, columns }: {
 
   useEffect(() => {
     const host = root.current!, stage = panel.current!, track = rail.current!;
-    const query = window.matchMedia("(max-width: 768px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)");
+    const query = window.matchMedia("(hover: hover) and (pointer: fine) and (max-width: 768px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)");
     let frame = 0;
     const showProgress = () => {
       const max = track.scrollWidth - track.clientWidth;
@@ -41,7 +41,7 @@ export function CaseImageSequence({ children, count, label, layout, columns }: {
       track.scrollLeft = progress * travel.current;
       showProgress();
     };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const schedule = () => { if (query.matches && !frame) frame = requestAnimationFrame(update); };
     const measure = () => {
       host.dataset.driven = String(query.matches);
       setDriven(query.matches);

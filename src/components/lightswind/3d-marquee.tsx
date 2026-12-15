@@ -14,7 +14,7 @@ type ThreeDMarqueeProps = {
   className?: string;
 };
 
-const compactMarqueeQuery = "(max-width: 51.25rem)";
+const compactMarqueeQuery = "(max-width: 51.25rem), (any-pointer: coarse), (prefers-reduced-motion: reduce)";
 
 function useCompactMarquee() {
   const [isCompact, setIsCompact] = useState(() => (
@@ -65,17 +65,17 @@ export function ThreeDMarquee({ images, className = "" }: ThreeDMarqueeProps) {
   }, []);
   const isCompact = useCompactMarquee();
   const columnCount = isCompact ? 3 : 5;
-  // Four rows per loop retain coverage without oversized composited tracks.
-  const itemsPerColumn = 4;
+  // Static touch layouts need only one group of three rows.
+  const itemsPerColumn = isCompact ? 3 : 4;
   const columns = splitColumns(images, columnCount, itemsPerColumn);
 
   return (
-    <div ref={rootRef} className={`three-d-marquee ${className}`} aria-hidden="true">
+    <div ref={rootRef} className={`three-d-marquee${isCompact ? " three-d-marquee--light" : ""} ${className}`} aria-hidden="true">
       <div className="three-d-marquee__scene">
         {columns.map((columnImages, columnIndex) => (
           <div className="three-d-marquee__column" key={columnIndex}>
             <div className="three-d-marquee__track">
-              {[0, 1].map((groupIndex) => (
+              {(isCompact ? [0] : [0, 1]).map((groupIndex) => (
                 <div className="three-d-marquee__group" key={groupIndex}>
                   {columnImages.map((image, imageIndex) => {
                     const coverSrcSet = responsiveImageSrcSet(image.src, 320, 960);
@@ -84,9 +84,9 @@ export function ThreeDMarquee({ images, className = "" }: ThreeDMarqueeProps) {
                       <>
                         <img
                           className="three-d-marquee__cover"
-                          src={image.src}
+                          src={previewImageUrl(image.src, 640)}
                           srcSet={coverSrcSet}
-                          sizes="(max-width: 40rem) 48vw, (max-width: 51.25rem) 30vw, 18vw"
+                          sizes={isCompact ? "42vw" : "18vw"}
                           alt={image.alt}
                           width="640"
                           height="800"

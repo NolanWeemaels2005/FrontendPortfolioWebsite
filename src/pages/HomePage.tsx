@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { Link } from "react-router-dom";
 import ImageReveal from "../components/lightswind/ImageReveal";
 import { ScrollSectionEdge } from "../components/ScrollSectionEdge";
+import { StarBackground } from "../components/StarBackground";
 import { ProcessMedia } from "../components/ProcessMedia";
 import { HeroScrollCue } from "../components/HeroScrollCue";
 import "../styles/home-landing.css";
@@ -188,6 +189,7 @@ export function HomePage() {
       <div className="home-landing-scroll">
         <section className="home-landing" aria-labelledby="home-heading">
           <ProcessMedia videoSrc={assetPath("assets/home/nolan-home-hero-web.mp4")} />
+          <StarBackground />
 
           <h1 id="home-heading" className="home-landing__slogan">
             <span>
